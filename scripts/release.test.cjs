@@ -78,3 +78,26 @@ test('only the completed build of the requested platform/version is submitted', 
     assert.notEqual(run('release-build').status, 0);
   }
 });
+
+test('recorded Android candidate upload uses only the internal track', () => {
+  const { prepare } = require('./prepare-candidate-submit.cjs');
+  const { generateKeyPairSync } = require('node:crypto');
+  const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+  const record = require('../store/release-builds.json');
+  const build = { id: record.android.id, platform: 'ANDROID', gitCommitHash: record.sourceCommit,
+    appVersion: record.version, appBuildVersion: record.android.buildNumber, status: 'IN_PROGRESS' };
+  const input = { build, record, app: {version:record.version}, pkg: {version:record.version},
+    buildId:record.android.id, credential:JSON.stringify({type:'service_account', client_email:'test@example.com',
+      private_key:privateKey.export({format:'pem',type:'pkcs8'})}),
+    credentialPath:'/tmp/play-account.json',config:{submit:{production:{}}} };
+  const result = prepare(input);
+  assert.equal(result.submit.candidate.android.track, 'internal');
+  assert.equal(result.submit.candidate.android.releaseStatus, 'completed');
+  assert.deepEqual(result.submit.production, {});
+  for (const change of [{id:'another-build'}, {platform:'IOS'}, {gitCommitHash:'other-source'},
+    {appVersion:'0.0.1'}, {appBuildVersion:'999'}, {status:'ERRORED'}, {status:'CANCELED'}]) {
+    assert.throws(() => prepare({...input,build:{...build,...change}}), /does not match/);
+  }
+  assert.throws(() => prepare({...input,buildId:''}), /does not match/);
+  assert.throws(() => prepare({...input,credential:'{}'}), /Invalid Play/);
+});

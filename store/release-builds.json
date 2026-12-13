@@ -1,0 +1,13 @@
+{
+  "version": "1.1.3",
+  "sourceCommit": "7ef7e502d0b355f8281092e27847b031c18ba012",
+  "android": {
+    "id": "f3999d42-4d2a-48db-a2e8-be2afb176e1f",
+    "buildNumber": "23"
+  },
+  "ios": {
+    "id": "e745154e-9f68-4c6f-be3b-9a68cd9717b7",
+    "buildNumber": "8",
+    "submissionId": "62b3f223-a329-4cbf-a32e-e49a003f3211"
+  }
+}
