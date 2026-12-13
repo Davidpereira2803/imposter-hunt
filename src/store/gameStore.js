@@ -6,6 +6,7 @@ import localizedTopicLists from "../data/localizedTopics.json";
 import luxembourgishWords from "../data/luWords.json";
 import { useLanguageStore } from "./languageStore";
 import { useSessionStore } from "./sessionStore";
+import { isAvatarId, playerAvatarKey, withPlayerAvatars } from "../data/avatars";
 
 const topics = { ...topicLists, Luxembourgish: luxembourgishWords };
 
@@ -29,6 +30,7 @@ export const useGameStore = create(
   persist(
     (set, get) => ({
       players: [],
+      playerAvatars: {},
       topicKey: "",
       secretWord: "",
       matchId: null,
@@ -44,7 +46,17 @@ export const useGameStore = create(
       roles: [],
       sheriffUsedAbility: false,
 
-      setPlayers: (players) => set({ players }),
+      setPlayers: (players) => set((state) => ({
+        players, playerAvatars: withPlayerAvatars(state.playerAvatars, players),
+      })),
+      setPlayerAvatar: (name, avatarId) => {
+        const key = playerAvatarKey(name);
+        if (!key || !isAvatarId(avatarId) || !get().players.some((player) => playerAvatarKey(player) === key)) return false;
+        set((state) => ({
+          playerAvatars: Object.fromEntries([...Object.entries(state.playerAvatars || {}), [key, avatarId]]),
+        }));
+        return true;
+      },
       setTopicKey: (topicKey) => set({ topicKey }),
 
       setEnableJester: (enable) => set({ enableJester: enable }),
@@ -207,6 +219,7 @@ export const useGameStore = create(
         useSessionStore.getState().clearSessionData();
         set({
           players: [],
+          playerAvatars: {},
           topicKey: "",
           secretWord: "",
           matchId: null,
@@ -298,6 +311,7 @@ export const useGameStore = create(
       merge: (persistedState, currentState) => ({
         ...currentState,
         ...persistedState,
+        playerAvatars: withPlayerAvatars(persistedState?.playerAvatars, persistedState?.players || currentState.players),
         // Refresh bundled lists when an older app version persisted its copy.
         predefinedTopics: {
           ...(persistedState?.predefinedTopics || {}),

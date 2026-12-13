@@ -3,6 +3,7 @@ import { AppState } from 'react-native';
 import { render, fireEvent, act } from '@testing-library/react-native';
 import Role from '../../app/role';
 import { useGameStore } from '../../src/store/gameStore';
+import { getAvatar } from '../../src/data/avatars';
 
 const mockReplace = jest.fn();
 jest.mock('expo-router', () => ({ useRouter: () => ({ replace: mockReplace }), useFocusEffect: jest.fn() }));
@@ -78,10 +79,36 @@ test('preserves the jester identity and secret word', () => {
   expect(ui.getByText('Moon')).toBeTruthy();
 });
 
+test('passes the chosen avatar with the player while keeping the next role private', () => {
+  useGameStore.setState({ playerAvatars: { Alice: 'melusina', Bob: 'renert' } });
+  const ui = render(<Role />);
+  expect(ui.getByTestId('handoff-avatar', { includeHiddenElements: true }).props.source).toEqual(getAvatar('melusina').source);
+  fireEvent.press(ui.getByText('Reveal Role'));
+  fireEvent.press(ui.getByText('Hide & Pass'));
+  expect(ui.getByTestId('handoff-avatar', { includeHiddenElements: true }).props.source).toEqual(getAvatar('renert').source);
+  expect(ui.queryByText('IMPOSTER')).toBeNull();
+  expect(ui.queryByText('Moon')).toBeNull();
+});
+
 test('still reveals the role when haptics are unavailable', () => {
   const haptics = require('expo-haptics');
   haptics.impactAsync.mockRejectedValueOnce(new Error('unsupported'));
   const ui = render(<Role />);
   fireEvent.press(ui.getByText('Reveal Role'));
   expect(ui.getByText('Moon')).toBeTruthy();
+});
+
+ test.each(['imposter', 'sheriff', 'jester'])('keeps the %s portrait private until reveal and removes it on background and handoff', (role) => {
+  useGameStore.setState({ roles: [role, 'civilian', 'civilian'], imposterIndex: role === 'imposter' ? 0 : 2 });
+  const ui = render(<Role />);
+  const portrait = () => ui.queryByTestId(`role-portrait-${role}`, { includeHiddenElements: true });
+  expect(portrait()).toBeNull();
+  fireEvent.press(ui.getByText('Reveal Role'));
+  expect(portrait()).toBeTruthy();
+  act(() => onAppState('inactive'));
+  expect(portrait()).toBeNull();
+  fireEvent.press(ui.getByText('Reveal Role'));
+  expect(portrait()).toBeTruthy();
+  fireEvent.press(ui.getByText('Hide & Pass'));
+  expect(portrait()).toBeNull();
 });

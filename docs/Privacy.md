@@ -5,7 +5,11 @@ title: Privacy Policy
 
 # The Munkeler – Privacy Policy
 
-*Last updated: October 2025*
+*Last updated: December 9, 2026*
+
+**The Munkeler** is provided by **PearLabs, S.à r.l.-S**, 63 Rue Joseph Philippart, L-4845 Rodange, Luxembourg (RCS B310390).
+
+Contact: [contact@pearlabs.lu](mailto:contact@pearlabs.lu).
 
 Thank you for playing **The Munkeler**!
 Your privacy is very important to us. This policy explains what data is (and isn't) collected, how it's used, and what third-party services are involved.
@@ -24,8 +28,8 @@ All gameplay data — such as player names, topics, and round results — is sto
 
 We do **not**:
 
-- Collect or store personal information (no names, emails, phone numbers, etc.)
-- Track your location or device identifiers
+- Require your email address or phone number to play
+- Request access to your precise location (advertising services may process IP addresses and device identifiers)
 - Access your contacts, camera, or microphone
 - Require you to create an account or log in
 - Send gameplay data to any external server
@@ -34,15 +38,15 @@ We do **not**:
 
 ## Data Stored Locally on Your Device
 
-The following data is stored **only on your device** using **AsyncStorage** (encrypted local storage):
+The following data is stored **only on your device** using **AsyncStorage** (local storage; not encrypted by the app):
 
 1. **Game Settings**: Your preferred language, timer settings, and difficulty preferences
 2. **Custom Topics**: Any custom word lists you create
-3. **Player Names**: Names entered during game setup (only for the current session)
+3. **Player Names**: Names and selected avatars entered during game setup, plus locally saved scores
 4. **AI Generation History**: Topics generated using the AI feature (for caching and history)
 5. **Ad Preferences**: Your consent choices for personalized ads
 
-**This data never leaves your device** and can be deleted at any time from the Settings menu.
+Core game data is saved locally. Optional AI generation sends the prompt you submit to an online service; advertising has separate data processing described below. Settings includes a control to clear saved game data.
 
 ---
 
@@ -62,7 +66,7 @@ We use **Google AdMob** to display ads and offer rewarded video ads for extra AI
 When you use the **AI Topic Builder**:
 
 - Your topic prompt is sent to our backend API (hosted on Vercel)
-- We do **not** log or store your prompts
+- Avoid including personal or sensitive information in your prompt
 - The API uses AI to generate word lists based on your description
 - Results are cached locally on your device
 
@@ -70,7 +74,7 @@ When you use the **AI Topic Builder**:
 
 ## Children's Privacy
 
-**The Munkeler** is suitable for all ages and does not knowingly collect personal information from children under 13. Since no accounts or personal data are collected, COPPA compliance is maintained.
+The game does not require player accounts. Optional online features and advertising have separate data practices described above. For questions about children’s data, contact PearLabs.
 
 ---
 
@@ -95,12 +99,14 @@ We may update this Privacy Policy occasionally. Any changes will be reflected he
 
 If you have questions or concerns about this Privacy Policy, please contact:
 
-**David Pereira**  
-GitHub: [davidpereira2803](https://github.com/davidpereira2803)  
-Email: perda.business@gmail.com
+**PearLabs, S.à r.l.-S**
+
+Website: [pearlabs.lu](https://pearlabs.lu)
+
+Email: [contact@pearlabs.lu](mailto:contact@pearlabs.lu)
 
 ---
 
-**By using The Munkeler, you agree to this Privacy Policy.**
+This notice describes data practices; it does not replace consent choices for advertising.
 
 [Back to Home]({{ site.baseurl }}/) | [How to Play](HowToPlay) | [Strategy Guide](Strategy-Guide) | [Features](Features) | [FAQ](FAQ) | [Screenshots](Screenshots) | [Changelog](Changelog)

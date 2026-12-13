@@ -1,13 +1,28 @@
 {
   "slug": "imposter-hunt",
-  "title": "Imposter Hunt",
-  "description": "Fast-paced social deduction game with AI-backed generation API for custom word lists, on a single shared device.",
-  "longDescription": "Imposter Hunt is a fast-pa:contentReference[oaicite:0]{index=0}er on a single shared device. Players receive a secret word except the Imposter, who must blend in and guess the word after surviving the voting rounds. The project features an AI-backed generation API that lets users create custom word lists from their own input.",
-  "tags": ["React Native", "Expo", "Zustand", "AI API"],
+  "title": "The Munkeler",
+  "description": "A social deduction party game by PearLabs, played together on one shared device.",
+  "longDescription": "The Munkeler is a local party game of clues and bluffing for three or more players on one shared device. Civilians know the secret word; the Munkeler does not. Choose Luxembourg-inspired cosmetic avatars, enable optional Sheriff and Jester roles, and use built-in, custom or AI-generated topics. Core gameplay works offline.",
+  "tags": [
+    "React Native",
+    "Expo",
+    "Zustand",
+    "AI API"
+  ],
   "link": "https://github.com/Davidpereira2803/imposter-hunt",
   "repo": "https://github.com/Davidpereira2803/imposter-hunt",
-  "productPage": "https://pearlabs.dev/imposter-hunt",
-  "image": ["https://raw.githubusercontent.com/Davidpereira2803/imposter-hunt/master/assets/icon.png", "https://raw.githubusercontent.com/Davidpereira2803/imposter-hunt/master/assets/screenshots/Slice1.png", "https://raw.githubusercontent.com/Davidpereira2803/imposter-hunt/master/assets/screenshots/Slice2.png", "https://raw.githubusercontent.com/Davidpereira2803/imposter-hunt/master/assets/screenshots/Slice3.png", "https://raw.githubusercontent.com/Davidpereira2803/imposter-hunt/master/assets/screenshots/Slice4.png", "https://raw.githubusercontent.com/Davidpereira2803/imposter-hunt/master/assets/screenshots/Slice5.png", "https://raw.githubusercontent.com/Davidpereira2803/imposter-hunt/master/assets/screenshots/Slice6.png", "https://raw.githubusercontent.com/Davidpereira2803/imposter-hunt/master/assets/screenshots/Slice7.png", "https://raw.githubusercontent.com/Davidpereira2803/imposter-hunt/master/assets/screenshots/Slice8.png"],
+  "productPage": "https://pearlabs.lu/en/games/the-munkeler",
+  "image": [
+    "https://raw.githubusercontent.com/Davidpereira2803/imposter-hunt/master/assets/icon.png",
+    "https://raw.githubusercontent.com/Davidpereira2803/imposter-hunt/master/assets/screenshots/Slice1.png",
+    "https://raw.githubusercontent.com/Davidpereira2803/imposter-hunt/master/assets/screenshots/Slice2.png",
+    "https://raw.githubusercontent.com/Davidpereira2803/imposter-hunt/master/assets/screenshots/Slice3.png",
+    "https://raw.githubusercontent.com/Davidpereira2803/imposter-hunt/master/assets/screenshots/Slice4.png",
+    "https://raw.githubusercontent.com/Davidpereira2803/imposter-hunt/master/assets/screenshots/Slice5.png",
+    "https://raw.githubusercontent.com/Davidpereira2803/imposter-hunt/master/assets/screenshots/Slice6.png",
+    "https://raw.githubusercontent.com/Davidpereira2803/imposter-hunt/master/assets/screenshots/Slice7.png",
+    "https://raw.githubusercontent.com/Davidpereira2803/imposter-hunt/master/assets/screenshots/Slice8.png"
+  ],
   "category": "Mobile",
   "status": "production",
   "featured": false

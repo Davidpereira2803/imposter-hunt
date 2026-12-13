@@ -1,0 +1,20 @@
+The Munkeler 1.1.3 — PearLabs
+
+No account, sign-in or paid subscription is required for core gameplay.
+Use fictional player names during review.
+
+1. Open the app. A short illustrated opening plays once per launch; it respects Reduce Motion.
+2. Follow How to Play or proceed to the home screen.
+3. Start a game and add at least three players. Choose an avatar from a player's setup row.
+4. Choose a topic and start. Pass the phone so each player can privately reveal their role, then hide it before passing.
+5. During discussion, civilians know the secret word and the Munkeler does not. Select Vote, choose one player, then confirm the group's choice.
+6. If the Munkeler is eliminated, they get one final word guess. An incorrect or skipped guess gives civilians the win. If the Munkeler survives with two players remaining, they win.
+7. Optional roles require at least four players. Sheriff can inspect one player's role once per game. Jester wins when eliminated.
+8. AI-generated topics are optional online functionality. Core topics and gameplay work offline. Advertising requires an internet connection and follows the app's consent settings.
+9. Settings includes seven languages, tutorial access, privacy/ad controls, clear game data, version and PearLabs contact.
+
+Avatars are cosmetic and never disclose a role before it is privately revealed.
+No external hardware or review account is needed. This is a local shared-device game, with no online matchmaking.
+
+Review contact email: contact@pearlabs.lu.
+Retain the verified existing review contact name/phone in the store consoles; this file does not invent a phone number.

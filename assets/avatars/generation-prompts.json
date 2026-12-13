@@ -1,0 +1,62 @@
+{
+  "tool": "Built-in image_gen",
+  "styleReference": "roude-leiw.png",
+  "transparent_background": true,
+  "avatars": [
+    {
+      "id": "melusina",
+      "file": "melusina.png",
+      "prompt": "Create ONE standalone square player avatar for The Munkeler. The attached red lion is a STYLE REFERENCE ONLY: match its polished playful storybook painted illustration, bold dark outlines, rich colours, soft brush texture, expressive eyes, friendly mischievous personality, head-and-shoulders composition. Draw the NEW subject described below, not a lion or lion hybrid. Consistent collection quality. Single centered portrait with the whole head, hair, ears, headwear and accessories inside canvas with safe padding; strong silhouette readable at small size. Transparent background. No text, labels, frame, UI, watermark, extra characters or scene. Melusina, a legendary Luxembourg mermaid. Warm expressive female face, long flowing turquoise hair with water-like curves, modest teal garment, a small curled turquoise fish tail visible beside her shoulder, subtle pearl accents. Confident knowing smile."
+    },
+    {
+      "id": "renert",
+      "file": "renert.png",
+      "prompt": "Create ONE standalone square player avatar for The Munkeler. The attached red lion is a STYLE REFERENCE ONLY: match its polished playful storybook painted illustration, bold dark outlines, rich colours, soft brush texture, expressive eyes, friendly mischievous personality, head-and-shoulders composition. Draw the NEW subject described below, not a lion or lion hybrid. Consistent collection quality. Single centered portrait with the whole head, hair, ears, headwear and accessories inside canvas with safe padding; strong silhouette readable at small size. Transparent background. No text, labels, frame, UI, watermark, extra characters or scene. Renert, the literary trickster fox. Orange fox with large pointed ears, cream muzzle, amber eyes, raised eyebrow, sly friendly closed-mouth smile, wearing an elegant dark teal tailcoat with gold collar accents."
+    },
+    {
+      "id": "kropemann",
+      "file": "kropemann.png",
+      "prompt": "Create ONE standalone square player avatar for The Munkeler. The attached red lion is a STYLE REFERENCE ONLY: match its polished playful storybook painted illustration, bold dark outlines, rich colours, soft brush texture, expressive eyes, friendly mischievous personality, head-and-shoulders composition. Draw the NEW subject described below, not a lion or lion hybrid. Consistent collection quality. Single centered portrait with the whole head, hair, ears, headwear and accessories inside canvas with safe padding; strong silhouette readable at small size. Transparent background. No text, labels, frame, UI, watermark, extra characters or scene. Kropemann, Luxembourg folklore water spirit. Friendly shaggy humanoid with moss-green skin, algae-green beard and reed-tangled hair, a rounded hook staff beside one shoulder, rustic clothing. Playfully suspicious expression, not frightening."
+    },
+    {
+      "id": "siegfried",
+      "file": "siegfried.png",
+      "prompt": "Create ONE standalone square player avatar for The Munkeler. The attached red lion is a STYLE REFERENCE ONLY: match its polished playful storybook painted illustration, bold dark outlines, rich colours, soft brush texture, expressive eyes, friendly mischievous personality, head-and-shoulders composition. Draw the NEW subject described below, not a lion or lion hybrid. Consistent collection quality. Single centered portrait with the whole head, hair, ears, headwear and accessories inside canvas with safe padding; strong silhouette readable at small size. Transparent background. No text, labels, frame, UI, watermark, extra characters or scene. Count Siegfried, medieval founder associated with Luxembourg. Warm human face, chestnut beard, swept hair, medieval red-brown cloak over simple tunic, gold castle-shaped clasp, modest medieval circlet distinct from the lion crown. Adventurous confident smile."
+    },
+    {
+      "id": "ermesinde",
+      "file": "ermesinde.png",
+      "prompt": "Create ONE standalone square player avatar for The Munkeler. The attached red lion is a STYLE REFERENCE ONLY: match its polished playful storybook painted illustration, bold dark outlines, rich colours, soft brush texture, expressive eyes, friendly mischievous personality, head-and-shoulders composition. Draw the NEW subject described below, not a lion or lion hybrid. Consistent collection quality. Single centered portrait with the whole head, hair, ears, headwear and accessories inside canvas with safe padding; strong silhouette readable at small size. Transparent background. No text, labels, frame, UI, watermark, extra characters or scene. Countess Ermesinde of Luxembourg. Expressive human woman in medieval plum-coloured clothing, elegant medieval gold circlet and cream veil, a rolled parchment charter beside her shoulder. Intelligent assured slightly mischievous smile."
+    },
+    {
+      "id": "john-the-blind",
+      "file": "john-the-blind.png",
+      "prompt": "Create ONE standalone square player avatar for The Munkeler. The attached red lion is a STYLE REFERENCE ONLY: match its polished playful storybook painted illustration, bold dark outlines, rich colours, soft brush texture, expressive eyes, friendly mischievous personality, head-and-shoulders composition. Draw the NEW subject described below, not a lion or lion hybrid. Consistent collection quality. Single centered portrait with the whole head, hair, ears, headwear and accessories inside canvas with safe padding; strong silhouette readable at small size. Transparent background. No text, labels, frame, UI, watermark, extra characters or scene. John the Blind (Jang de Blannen), medieval Luxembourg knight-ruler. Dignified adult human knight with silver medieval armour, red cloak, open-faced helmet with regal gold detail. Calm eyes and confident warm smile. No blindfold or eye patch. Distinct bold helmet silhouette."
+    },
+    {
+      "id": "henry-vii",
+      "file": "henry-vii.png",
+      "prompt": "Create ONE standalone square player avatar for The Munkeler. The attached red lion is a STYLE REFERENCE ONLY: match its polished playful storybook painted illustration, bold dark outlines, rich colours, soft brush texture, expressive eyes, friendly mischievous personality, head-and-shoulders composition. Draw the NEW subject described below, not a lion or lion hybrid. Consistent collection quality. Single centered portrait with the whole head, hair, ears, headwear and accessories inside canvas with safe padding; strong silhouette readable at small size. Transparent background. No text, labels, frame, UI, watermark, extra characters or scene. Henry VII, medieval Holy Roman Emperor from House of Luxembourg. Adult human man, neatly shaped dark beard, ornate but readable gold imperial crown, deep-blue mantle, golden clasp. Assured clever smile. Distinct from Count Siegfried."
+    },
+    {
+      "id": "charlotte",
+      "file": "charlotte.png",
+      "prompt": "Create ONE standalone square player avatar for The Munkeler. The attached red lion is a STYLE REFERENCE ONLY: match its polished playful storybook painted illustration, bold dark outlines, rich colours, soft brush texture, expressive eyes, friendly mischievous personality, head-and-shoulders composition. Draw the NEW subject described below, not a lion or lion hybrid. Consistent collection quality. Single centered portrait with the whole head, hair, ears, headwear and accessories inside canvas with safe padding; strong silhouette readable at small size. Transparent background. No text, labels, frame, UI, watermark, extra characters or scene. Grand Duchess Charlotte of Luxembourg, respectful stylised historical portrait of an elegant mature woman with softly waved brown hair, delicate gold tiara, pearls, emerald clothing. Warm composed smile and expressive face. Early-mid twentieth-century royal styling."
+    },
+    {
+      "id": "dikrecher-iesel",
+      "file": "dikrecher-iesel.png",
+      "prompt": "Create ONE standalone square player avatar for The Munkeler. The attached red lion is a STYLE REFERENCE ONLY: match its polished playful storybook painted illustration, bold dark outlines, rich colours, soft brush texture, expressive eyes, friendly mischievous personality, head-and-shoulders composition. Draw the NEW subject described below, not a lion or lion hybrid. Consistent collection quality. Single centered portrait with the whole head, hair, ears, headwear and accessories inside canvas with safe padding; strong silhouette readable at small size. Transparent background. No text, labels, frame, UI, watermark, extra characters or scene. Dikrecher Iesel, cheerful Diekirch donkey mascot inspired original character. Soft grey donkey, very large upright ears fully visible, cream muzzle, tousled dark forelock, colourful blue and red scarf, cheerful slightly cheeky smile. No crown."
+    },
+    {
+      "id": "maus-ketti",
+      "file": "maus-ketti.png",
+      "prompt": "Create ONE standalone square player avatar for The Munkeler. The attached red lion is a STYLE REFERENCE ONLY: match its polished playful storybook painted illustration, bold dark outlines, rich colours, soft brush texture, expressive eyes, friendly mischievous personality, head-and-shoulders composition. Draw the NEW subject described below, not a lion or lion hybrid. Consistent collection quality. Single centered portrait with the whole head, hair, ears, headwear and accessories inside canvas with safe padding; strong silhouette readable at small size. Transparent background. No text, labels, frame, UI, watermark, extra characters or scene. Maus Ketti, charming country field mouse from Luxembourg literature. Warm taupe fur, large round ears, cream muzzle, kind expressive eyes, simple country blouse and small warm-yellow neck scarf, wheat sprig beside shoulder. Sweet but knowing smile. No crown."
+    },
+    {
+      "id": "hammelsmarsch",
+      "file": "hammelsmarsch.png",
+      "prompt": "Create ONE standalone square player avatar for The Munkeler. The attached red lion is a STYLE REFERENCE ONLY: match its polished playful storybook painted illustration, bold dark outlines, rich colours, soft brush texture, expressive eyes, friendly mischievous personality, head-and-shoulders composition. Draw the NEW subject described below, not a lion or lion hybrid. Consistent collection quality. Single centered portrait with the whole head, hair, ears, headwear and accessories inside canvas with safe padding; strong silhouette readable at small size. Transparent background. No text, labels, frame, UI, watermark, extra characters or scene. Original Hämmelsmarsch ram mascot inspired by Luxembourg musical procession. Cream-coloured wool, large curled golden-brown horns, small navy marching-band cap with gold trim, simple red band jacket, bright expressive eyes and cheerful mischievous smile."
+    }
+  ]
+}

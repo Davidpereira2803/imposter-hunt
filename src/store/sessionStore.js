@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { getPlayerAvatarId } from "../data/avatars";
 
 const makeId = () => `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 
@@ -44,7 +45,7 @@ export const useSessionStore = create(
         return true;
       },
 
-      recordMatchResult: ({ matchId, winner, players, roles, imposterIndex }) => {
+      recordMatchResult: ({ matchId, winner, players, roles, imposterIndex, playerAvatars }) => {
         const { activeSession, allTimeScores, recordedMatchIds } = get();
         if (!activeSession || !matchId || !Array.isArray(players) || !players.length) return false;
         if (!["civilians", "imposter", "jester"].includes(winner)) return false;
@@ -77,9 +78,10 @@ export const useSessionStore = create(
           const isWinner = winnerIndices.has(index);
           const bonus = isWinner ? bonusPoints : 0;
           const statsKey = name.normalize("NFC");
+          const avatarId = getPlayerAvatarId(playerAvatars, name);
 
           const updateStats = (existing) => {
-            const next = { ...(existing || emptyStats(name)), name };
+            const next = { ...(existing || emptyStats(name)), name, avatarId };
             next.points = (next.points || 0) + 1 + bonus;
             next.matchesPlayed = (next.matchesPlayed || 0) + 1;
             if (isWinner) {
@@ -94,7 +96,7 @@ export const useSessionStore = create(
 
           sessionScores[statsKey] = updateStats(sessionScores[statsKey]);
           lifetimeScores[statsKey] = updateStats(lifetimeScores[statsKey]);
-          if (isWinner) winningPlayers.push({ name, role });
+          if (isWinner) winningPlayers.push({ name, role, avatarId });
         });
 
         const completedMatch = {
@@ -103,6 +105,10 @@ export const useSessionStore = create(
           winner,
           participantCount: participants.length,
           winners: winningPlayers,
+          // Snapshot choices so later changes do not rewrite a finished match.
+          playerAvatars: Object.fromEntries(participants.map((name) => [
+            name.normalize("NFC"), getPlayerAvatarId(playerAvatars, name),
+          ])),
         };
         const nextSession = {
           ...activeSession,

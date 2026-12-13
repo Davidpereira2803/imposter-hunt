@@ -11,7 +11,8 @@
     "success": "Success",
     "error": "Error",
     "ok": "OK",
-    "tapToClose": "Tap anywhere to close"
+    "tapToClose": "Tap anywhere to close",
+    "loading": "Loading…"
   },
   "home": {
     "title": "Who's the Munkeler?",
@@ -123,6 +124,8 @@
     "sessionStandings": "View Session Standings"
   },
   "settings": {
+    "contactPublisher": "Contact PearLabs",
+    "publisher": "A game by PearLabs",
     "title": "Settings",
     "language": "Language",
     "help": "Help",
@@ -266,8 +269,15 @@
     },
     "step8": {
       "title": "Win Conditions",
-      "description": "• Civilians win by eliminating the Munkeler\n• The <Munkeler wins by guessing the word or surviving to final 2\n• Jester wins by getting eliminated\n• Sheriff helps civilians find the Munkeler",
+      "description": "• Vote out the Munkeler, then win if their final guess is wrong or skipped.\n• Win by guessing the word correctly, or by surviving among the final two players.\n• Win alone if the group votes you out.\n• Win with the civilians. Inspect one player’s role once per game.",
       "tip": "Good luck and have fun!"
+    },
+    "avatarHelp": "Tap a player’s name or portrait in Setup to choose from 18 avatars. Reveal your role privately, then hide it before passing the phone.",
+    "wins": {
+      "civilian": "Vote out the Munkeler, then win if their final guess is wrong or skipped.",
+      "imposter": "Win by guessing the word correctly, or by surviving among the final two players.",
+      "jester": "Win alone if the group votes you out.",
+      "sheriff": "Win with the civilians. Inspect one player’s role once per game."
     }
   },
   "vote": {
@@ -302,7 +312,6 @@
     "removeWord": "Remove word",
     "saveWords": "Save words",
     "discardDraft": "Discard draft",
-
     "title": "AI Topic Builder",
     "dailyGenerations": "Daily Generations",
     "limitReached": "Limit Reached",
@@ -407,5 +416,52 @@
     "civilianBonus": "+2 bonus for a civilian or sheriff win",
     "imposterBonus": "+3 bonus for an imposter win",
     "jesterBonus": "+4 bonus for a Jester solo win"
+  },
+  "avatars": {
+    "choose": "Choose an avatar",
+    "change": "Change avatar",
+    "use": "Use avatar",
+    "removePlayer": "Remove player",
+    "cosmetic": "Just for fun — your avatar never changes your secret role.",
+    "descriptions": {
+      "roude-leiw": "The red lion of Luxembourg.",
+      "melusina": "The legendary mermaid of the Alzette.",
+      "renert": "The clever fox from Michel Rodange’s tale.",
+      "kropemann": "A water spirit from Luxembourg folklore.",
+      "siegfried": "The count associated with Luxembourg’s beginnings.",
+      "ermesinde": "Granted Luxembourg City its charter in 1244.",
+      "john-the-blind": "Luxembourg’s knight-ruler and king of Bohemia.",
+      "henry-vii": "An emperor from the House of Luxembourg.",
+      "charlotte": "A symbol of Luxembourg’s independence.",
+      "dikrecher-iesel": "The donkey mascot of Diekirch.",
+      "maus-ketti": "The country mouse from Auguste Liesch’s story.",
+      "hammelsmarsch": "Inspired by Luxembourg’s musical sheep procession.",
+      "charles-iv": "Raised Luxembourg to a duchy in 1354.",
+      "sigismund": "The last emperor from the House of Luxembourg.",
+      "yolande-of-vianden": "The medieval prioress of Marienthal.",
+      "michel-rodange": "The Luxembourg writer behind Renert.",
+      "kleeschen": "Saint Nicholas, Luxembourg’s festive gift-bringer.",
+      "boxemannchen": "A cheerful character inspired by brioche pastries."
+    },
+    "names": {
+      "roude-leiw": "Roude Léiw",
+      "melusina": "Melusina",
+      "renert": "Renert",
+      "kropemann": "Kropemann",
+      "siegfried": "Count Siegfried",
+      "ermesinde": "Countess Ermesinde",
+      "john-the-blind": "Jang de Blannen",
+      "henry-vii": "Henry VII",
+      "charlotte": "Grand Duchess Charlotte",
+      "dikrecher-iesel": "Dikrecher Iesel",
+      "maus-ketti": "Maus Ketti",
+      "hammelsmarsch": "Hämmelsmarsch ram",
+      "charles-iv": "Charles IV",
+      "sigismund": "Sigismund",
+      "yolande-of-vianden": "Yolande of Vianden",
+      "michel-rodange": "Michel Rodange",
+      "kleeschen": "Kleeschen",
+      "boxemannchen": "Boxemännchen"
+    }
   }
 }

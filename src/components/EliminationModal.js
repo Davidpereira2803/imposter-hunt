@@ -5,6 +5,7 @@ import { BlurView } from "expo-blur";
 import * as Haptics from "expo-haptics";
 import ModalFrame from "./ui/ModalFrame";
 import Button from "./ui/Button";
+import { GamePlayerAvatar } from "./PlayerAvatar";
 import { Icon } from "../constants/icons";
 import { space, palette, type, radii } from "../constants/theme";
 import { useTranslation } from "../lib/useTranslation";
@@ -54,6 +55,7 @@ export default function EliminationModal({
 
             {/* Eliminated Player Name */}
             <View style={styles.playerSection}>
+              <GamePlayerAvatar playerName={playerName} size={64} style={{ alignSelf: "center", marginBottom: space.sm }} />
               <Text style={styles.eliminatedPlayerName}>
                 {playerName}
               </Text>

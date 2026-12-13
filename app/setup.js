@@ -1,9 +1,13 @@
+import RolePortrait from "../src/components/RolePortrait";
 import React, { useState, useEffect } from "react";
-import { View, Text, StyleSheet, ScrollView, Alert, TouchableOpacity, Modal, Switch, KeyboardAvoidingView, Platform } from "react-native";
+import { View, Text, StyleSheet, ScrollView, Alert, TouchableOpacity, Modal, Switch, KeyboardAvoidingView, Platform, Keyboard } from "react-native";
 import { useRouter } from "expo-router";
 import Animated, { FadeInDown, ReduceMotion } from "react-native-reanimated";
 import * as Haptics from "expo-haptics";
 import { useGameStore } from "../src/store/gameStore";
+import AvatarPicker from "../src/components/AvatarPicker";
+import { GamePlayerAvatar } from "../src/components/PlayerAvatar";
+import { getPlayerAvatarId, playerAvatarKey } from "../src/data/avatars";
 import ModalFrame from "../src/components/ui/ModalFrame";
 import Screen from "../src/components/ui/Screen";
 import Title from "../src/components/ui/Title";
@@ -11,7 +15,7 @@ import Input from "../src/components/ui/Input";
 import Button from "../src/components/ui/Button";
 import Card from "../src/components/ui/Card";
 import { space, palette, roleColors, type, radii } from "../src/constants/theme";
-import { Icon, icons } from "../src/constants/icons";
+import { Icon } from "../src/constants/icons";
 import { useTranslation } from "../src/lib/useTranslation";
 
 export default function Setup() {
@@ -20,6 +24,8 @@ export default function Setup() {
   const {
     players: storedPlayers,
     setPlayers,
+    playerAvatars,
+    setPlayerAvatar,
     topicKey: storedTopicKey,
     setTopicKey,
     customTopics,
@@ -33,6 +39,7 @@ export default function Setup() {
   } = useGameStore();
 
   const [inputName, setInputName] = useState("");
+  const [avatarPlayer, setAvatarPlayer] = useState(null);
   const [playerList, setPlayerList] = useState(storedPlayers || []);
   const [topicKey, setLocalTopicKey] = useState(storedTopicKey || null);
   const [topicExpanded, setTopicExpanded] = useState(true);
@@ -86,7 +93,7 @@ export default function Setup() {
     const trimmed = inputName.trim();
     if (!trimmed) return;
 
-    if (playerList.includes(trimmed)) {
+    if (playerList.some((name) => playerAvatarKey(name) === playerAvatarKey(trimmed))) {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => {});
       Alert.alert(t("setup.playerExists", "Player already added"), "", [{ text: "OK" }]);
       return;
@@ -317,10 +324,18 @@ export default function Setup() {
             {playerList.length > 0 && (
               <View style={styles.playerList}>
                 {playerList.map((name, index) => (
-                  <Animated.View key={`player-${index}`} entering={FadeInDown.delay(Math.min(index * 30, 180)).duration(220).reduceMotion(ReduceMotion.System)}>
+                  <Animated.View key={name} entering={FadeInDown.delay(Math.min(index * 30, 180)).duration(220).reduceMotion(ReduceMotion.System)}>
                   <Card style={styles.playerCard}>
-                    <Text style={styles.playerName}>{name}</Text>
-                    <TouchableOpacity onPress={() => removePlayer(index)} style={styles.removeBtn}>
+                    <TouchableOpacity onPress={() => { Keyboard.dismiss(); setAvatarPlayer(name); }} style={styles.playerIdentity}
+                      accessibilityRole="button" accessibilityLabel={`${name}: ${t("avatars.choose", "Choose an avatar")}`}>
+                      <GamePlayerAvatar playerName={name} size={56} testID={`setup-avatar-${name}`} />
+                      <View style={styles.playerCopy}>
+                        <Text style={styles.playerName}>{name}</Text>
+                        <Text style={styles.avatarHint}>{t("avatars.change", "Change avatar")}</Text>
+                      </View>
+                    </TouchableOpacity>
+                    <TouchableOpacity onPress={() => removePlayer(index)} style={styles.removeBtn}
+                      accessibilityRole="button" accessibilityLabel={`${t("avatars.removePlayer", "Remove player")}: ${name}`}>
                       <Text style={styles.removeText}>×</Text>
                     </TouchableOpacity>
                   </Card>
@@ -350,11 +365,7 @@ export default function Setup() {
                 <View style={[styles.roleToggleRow, playerList.length < 4 && styles.roleToggleRowDisabled, enableJester && styles.roleToggleRowActive]}>
                   <View style={styles.roleInfo}>
                     <View style={styles.roleHeader}>
-                      <Icon
-                        name={icons.jester.name}
-                        size={icons.jester.size}
-                        color={roleColors.jester}
-                      />
+                      <RolePortrait role="jester" size={44} />
                       <Text style={styles.roleName}>{t("setup.jester", "Jester")}</Text>
                     </View>
                     <Text style={styles.roleDesc}>{t("setup.jesterDesc", "Wins if voted out")}</Text>
@@ -380,11 +391,7 @@ export default function Setup() {
                 <View style={[styles.roleToggleRow, playerList.length < 4 && styles.roleToggleRowDisabled, enableSheriff && styles.roleToggleRowActive]}>
                   <View style={styles.roleInfo}>
                     <View style={styles.roleHeader}>
-                      <Icon
-                        name={icons.sheriff.name}
-                        size={icons.sheriff.size}
-                        color={roleColors.sheriff}
-                      />
+                      <RolePortrait role="sheriff" size={44} />
                       <Text style={styles.roleName}>{t("setup.sheriff", "Sheriff")}</Text>
                     </View>
                     <Text style={styles.roleDesc}>{t("setup.sheriffDesc", "Can check one role")}</Text>
@@ -417,6 +424,18 @@ export default function Setup() {
           />
         </ScrollView>
       </KeyboardAvoidingView>
+
+      {avatarPlayer !== null && (
+        <AvatarPicker
+          playerName={avatarPlayer}
+          avatarId={getPlayerAvatarId(playerAvatars, avatarPlayer)}
+          onClose={() => setAvatarPlayer(null)}
+          onSelect={(avatarId) => {
+            setPlayerAvatar(avatarPlayer, avatarId);
+            setAvatarPlayer(null);
+          }}
+        />
+      )}
 
       {/* Modal */}
       <Modal
@@ -612,13 +631,15 @@ const styles = StyleSheet.create({
   },
   input: { flex: 1 },
   playerList: { gap: space.sm },
+  playerIdentity: { flex: 1, flexDirection: "row", alignItems: "center", gap: space.sm, minHeight: 56 },
+  playerCopy: { flex: 1 },
+  avatarHint: { color: palette.textDim, fontSize: type.small, marginTop: 4 },
   playerCard: { 
     flexDirection: "row", 
     alignItems: "center",
     padding: space.md 
   },
   playerName: { 
-    flex: 1, 
     color: palette.text, 
     fontSize: type.body, 
     fontWeight: "600" 

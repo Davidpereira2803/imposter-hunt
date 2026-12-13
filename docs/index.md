@@ -5,15 +5,17 @@ title: The Munkeler - Social Deduction Game
 
 # The Munkeler
 
+A game by [PearLabs](https://pearlabs.lu), Luxembourg.
+
 **AI-powered social deduction game. One device, endless fun.**
 
-Find the Munkeler (imposter) among your friends before it's too late. One player receives a different word — can you figure out who? Perfect for parties, game nights, and road trips.
+Find the Munkeler (imposter) among your friends before it's too late. One player does not receive the secret word — can you figure out who? Perfect for parties, game nights, and road trips.
 
 ---
 
 ## How It Works
 
-1. **Setup** - Add 3-12 players and pick a topic
+1. **Setup** - Add 3+ players and pick a topic
 2. **Roles** - Everyone gets the secret word... except the Munkeler
 3. **Discuss** - Give hints and watch for suspicious behavior
 4. **Vote** - Eliminate who you think is the Munkeler
@@ -24,7 +26,7 @@ Find the Munkeler (imposter) among your friends before it's too late. One player
 ## Features
 
 ### Core Gameplay
-- **3-12 Players** - Perfect for any group size, pass-and-play on one device
+- **3+ Players** - Perfect for any group size, pass-and-play on one device
 - **Special Roles** - Enable Jester (wins if eliminated) and Sheriff (can inspect players) for 4+ player games
 - **Quick Rounds** - 5-15 minute games, perfect for any occasion
 - **Offline Play** - No internet required, play anywhere
@@ -37,7 +39,7 @@ Find the Munkeler (imposter) among your friends before it's too late. One player
 ### Accessibility
 - **7 Languages** - English, Spanish, French, German, Italian, Portuguese, Luxembourgish
 - **Beautiful UI** - Modern, polished design with haptic feedback
-- **Privacy First** - All data stays on your device, no accounts needed
+- **Privacy First** - No account needed; optional AI and advertising use online services
 
 [See All Features](Features)
 
@@ -140,4 +142,6 @@ Found a bug or have a feature request?
 
 ---
 
-Made with ❤️ by [David Pereira](https://github.com/davidpereira2803)
+Provided by [PearLabs, S.à r.l.-S](https://pearlabs.lu) · Luxembourg
+
+[Contact support](mailto:contact@pearlabs.lu)

@@ -4,6 +4,7 @@ import { useRouter } from "expo-router";
 import Animated, { FadeInDown, ReduceMotion, useSharedValue, withSpring, useAnimatedStyle, useReducedMotion } from "react-native-reanimated";
 import * as Haptics from "expo-haptics";
 import { useGameStore } from "../src/store/gameStore";
+import { GamePlayerAvatar } from "../src/components/PlayerAvatar";
 import Screen from "../src/components/ui/Screen";
 import Card from "../src/components/ui/Card";
 import Button from "../src/components/ui/Button";
@@ -202,6 +203,7 @@ export default function Vote() {
                       isSelected && styles.selectedCard
                     ]}
                   >
+                    <GamePlayerAvatar playerName={player.name} size={48} style={{ marginRight: space.sm }} />
                     <Text style={styles.playerName}>{player.name}</Text>
                     {isSelected && (
                       <Icon name="check-circle" size={24} color={palette.success} />

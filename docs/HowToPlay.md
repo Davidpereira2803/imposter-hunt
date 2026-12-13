@@ -19,7 +19,7 @@ title: How to Play
 
 ---
 
-Imposter Hunt is a social deduction game. One player is the imposter and doesn’t see the secret word. Can you find them?
+The Munkeler is a social deduction game. One player is the imposter and doesn’t see the secret word. Can you find them?
 
 ## Setup
 - Add 3–12 players

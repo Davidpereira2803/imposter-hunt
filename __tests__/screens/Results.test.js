@@ -4,6 +4,7 @@ import * as Haptics from 'expo-haptics';
 import Results from '../../app/results';
 import { useGameStore } from '../../src/store/gameStore';
 import { useSessionStore } from '../../src/store/sessionStore';
+import { getAvatar } from '../../src/data/avatars';
 
 const mockReplace = jest.fn();
 jest.mock('expo-router', () => ({
@@ -52,12 +53,13 @@ beforeEach(() => {
   });
   useGameStore.setState({
     players: ['Alice', 'Bob', 'Casey'],
+    playerAvatars: { Bob: 'renert' },
     imposterIndex: 1,
     secretWord: 'Old Word',
     matchId: 'old-match',
     roles: ['civilian', 'imposter', 'civilian'],
     startMatch: jest.fn(() => {
-      useGameStore.setState({ secretWord: 'New Word', matchId: 'new-match', imposterIndex: 0, roles: ['imposter', 'civilian', 'civilian'] });
+      useGameStore.setState({ secretWord: 'New Word', matchId: 'new-match', imposterIndex: 0, roles: ['imposter', 'civilian', 'civilian'], playerAvatars: { Alice: 'melusina', Bob: 'kleeschen' } });
       return true;
     }),
   });
@@ -78,6 +80,8 @@ test('keeps the completed game result visible while Play Again changes the match
   expect(ui.queryByText('New Word')).toBeNull();
   expect(ui.getByText('Bob was the imposter')).toBeTruthy();
   expect(ui.queryByText('Alice was the imposter')).toBeNull();
+  expect(ui.getByTestId('result-avatar', { includeHiddenElements: true }).props.source).toEqual(getAvatar('renert').source);
+  expect(useSessionStore.getState().activeSession.matches[0].playerAvatars.Bob).toBe('renert');
   expect(useSessionStore.getState().activeSession.matches.map((match) => match.id)).toEqual(['old-match']);
 });
 

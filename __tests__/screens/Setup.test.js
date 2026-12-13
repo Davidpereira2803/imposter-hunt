@@ -1,4 +1,5 @@
 import React from 'react';
+import { Alert } from 'react-native';
 import { render, fireEvent } from '@testing-library/react-native';
 import * as Haptics from 'expo-haptics';
 import Setup from '../../app/setup';
@@ -18,8 +19,10 @@ jest.mock('../../src/constants/icons', () => ({
 beforeEach(() => {
   Haptics.impactAsync.mockResolvedValue(undefined);
   Haptics.selectionAsync.mockResolvedValue(undefined);
+  Haptics.notificationAsync.mockResolvedValue(undefined);
   useGameStore.setState({
     players: ['Alice', 'Bob', 'Casey'],
+    playerAvatars: {},
     topicKey: 'Food',
     secretWord: '',
     imposterIndex: null,
@@ -56,4 +59,25 @@ test('updates the selected special-role settings used by the match setup', () =>
 
   expect(useGameStore.getState().enableJester).toBe(true);
   expect(useGameStore.getState().enableSheriff).toBe(true);
+});
+
+test('chooses a player avatar from setup and remembers it when the picker is reopened', () => {
+  const ui = render(<Setup />);
+  fireEvent.press(ui.getByLabelText('Alice: Choose an avatar'));
+  fireEvent.press(ui.getByRole('radio', { name: 'Melusina' }));
+  fireEvent.press(ui.getByText('Use avatar'));
+  expect(useGameStore.getState().playerAvatars.Alice).toBe('melusina');
+  fireEvent.press(ui.getByLabelText('Alice: Choose an avatar'));
+  expect(ui.getByRole('radio', { name: 'Melusina' }).props.accessibilityState.checked).toBe(true);
+});
+
+test('prevents visually identical Unicode names from sharing an avatar and scoring identity', () => {
+  useGameStore.setState({ players: ['José', 'Alice', 'Bob'] });
+  const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+  const ui = render(<Setup />);
+  fireEvent.changeText(ui.getByPlaceholderText('Player name'), 'Jose\u0301');
+  fireEvent.press(ui.getByText('Add'));
+  expect(useGameStore.getState().players).toHaveLength(3);
+  expect(alert).toHaveBeenCalled();
+  alert.mockRestore();
 });

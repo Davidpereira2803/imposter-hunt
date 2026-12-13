@@ -1,3 +1,4 @@
+import RolePortrait from "../src/components/RolePortrait";
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { View, Text, StyleSheet, BackHandler, Alert, AppState, ScrollView, TouchableOpacity } from "react-native";
 import { useRouter, useFocusEffect } from "expo-router";
@@ -7,6 +8,7 @@ import { useGameStore } from "../src/store/gameStore";
 import Screen from "../src/components/ui/Screen";
 import Button from "../src/components/ui/Button";
 import IdentityMark from "../src/components/IdentityMark";
+import { GamePlayerAvatar } from "../src/components/PlayerAvatar";
 import { space, palette, roleColors, radii } from "../src/constants/theme";
 import { Icon } from "../src/constants/icons";
 import { useTranslation } from "../src/lib/useTranslation";
@@ -87,6 +89,7 @@ export default function Role() {
             <View style={styles.lock}><Icon name="lock-outline" size={19} color={palette.textDim} /></View>
           </View>
           <Text style={styles.eyebrow}>{t("role.passTo", "Pass to")}</Text>
+          <GamePlayerAvatar playerName={players[currentPlayerIndex]} size={72} style={{ alignSelf: "center", marginBottom: 8 }} testID="handoff-avatar" />
           <Text style={styles.playerName}>{players[currentPlayerIndex]}</Text>
 
           <Animated.View key={`${currentPlayerIndex}-${revealed}`} entering={FlipInEasyY.duration(280).reduceMotion(ReduceMotion.System)}
@@ -98,7 +101,7 @@ export default function Role() {
                   <Icon name={config.icon} size={20} color={accent} />
                 </View>
                 <View style={[styles.roleSeal, { borderColor: accent, backgroundColor: `${accent}12` }]}>
-                  <Icon name={config.icon} size={54} color={accent} />
+                  <RolePortrait role={role} size={88} />
                 </View>
                 <Text style={[styles.roleName, { color: accent }]}>{config.label}</Text>
                 <View style={styles.wordSection}>

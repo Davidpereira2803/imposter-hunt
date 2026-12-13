@@ -11,7 +11,8 @@
     "success": "Erfolg",
     "error": "Fehler",
     "ok": "OK",
-    "tapToClose": "Überall tippen zum Schließen"
+    "tapToClose": "Überall tippen zum Schließen",
+    "loading": "Wird geladen…"
   },
   "home": {
     "title": "Wer ist der Hochstapler?",
@@ -123,6 +124,8 @@
     "sessionStandings": "Sitzungsrangliste ansehen"
   },
   "settings": {
+    "contactPublisher": "PearLabs kontaktieren",
+    "publisher": "Ein Spiel von PearLabs",
     "title": "Einstellungen",
     "language": "Sprache",
     "help": "Hilfe",
@@ -266,8 +269,15 @@
     },
     "step8": {
       "title": "Gewinnbedingungen",
-      "description": "• Zivilisten gewinnen durch Eliminierung des Hochstaplers\n• Hochstapler gewinnt durch Erraten des Wortes oder Überleben bis zu den letzten 2\n• Narr gewinnt durch Eliminierung\n• Sheriff hilft Zivilisten, den Hochstapler zu finden",
+      "description": "• Wählt den Munkeler raus. Ihr gewinnt, wenn sein letzter Tipp falsch ist oder er passt.\n• Gewinne, indem du das Wort errätst oder unter den letzten zwei Spielern bleibst.\n• Du gewinnst allein, wenn die Gruppe dich rauswählt.\n• Gewinne mit den Zivilisten. Prüfe einmal pro Spiel die Rolle eines Spielers.",
       "tip": "Viel Glück und viel Spaß!"
+    },
+    "avatarHelp": "Tippe bei der Vorbereitung auf den Namen oder das Bild eines Spielers und wähle aus 18 Avataren. Sieh dir deine Rolle heimlich an und verberge sie, bevor du das Handy weitergibst.",
+    "wins": {
+      "civilian": "Wählt den Munkeler raus. Ihr gewinnt, wenn sein letzter Tipp falsch ist oder er passt.",
+      "imposter": "Gewinne, indem du das Wort errätst oder unter den letzten zwei Spielern bleibst.",
+      "jester": "Du gewinnst allein, wenn die Gruppe dich rauswählt.",
+      "sheriff": "Gewinne mit den Zivilisten. Prüfe einmal pro Spiel die Rolle eines Spielers."
     }
   },
   "vote": {
@@ -302,7 +312,6 @@
     "removeWord": "Wort entfernen",
     "saveWords": "Wörter speichern",
     "discardDraft": "Entwurf verwerfen",
-
     "title": "KI-Themen-Generator",
     "dailyGenerations": "Tägliche Generierungen",
     "limitReached": "Limit Erreicht",
@@ -407,5 +416,52 @@
     "civilianBonus": "+2 für einen Sieg der Zivilisten oder des Sheriffs",
     "imposterBonus": "+3 für einen Sieg des Munkelers",
     "jesterBonus": "+4 für einen alleinigen Sieg des Narren"
+  },
+  "avatars": {
+    "choose": "Avatar auswählen",
+    "change": "Avatar ändern",
+    "use": "Avatar verwenden",
+    "removePlayer": "Spieler entfernen",
+    "cosmetic": "Nur zum Spaß — dein Avatar ändert niemals deine geheime Rolle.",
+    "descriptions": {
+      "roude-leiw": "Der rote Löwe Luxemburgs.",
+      "melusina": "Die sagenhafte Meerjungfrau der Alzette.",
+      "renert": "Der schlaue Fuchs aus Michel Rodanges Erzählung.",
+      "kropemann": "Ein Wassergeist aus Luxemburgs Sagenwelt.",
+      "siegfried": "Der Graf, der mit Luxemburgs Anfängen verbunden ist.",
+      "ermesinde": "Verlieh Luxemburg-Stadt 1244 den Freiheitsbrief.",
+      "john-the-blind": "Graf von Luxemburg und König von Böhmen.",
+      "henry-vii": "Ein Kaiser aus dem Haus Luxemburg.",
+      "charlotte": "Ein Symbol für Luxemburgs Unabhängigkeit.",
+      "dikrecher-iesel": "Der Esel als Maskottchen von Diekirch.",
+      "maus-ketti": "Die Feldmaus aus Auguste Lieschs Geschichte.",
+      "hammelsmarsch": "Inspiriert vom Luxemburger Musikzug mit Schafen.",
+      "charles-iv": "Erhob Luxemburg 1354 zum Herzogtum.",
+      "sigismund": "Der letzte Kaiser aus dem Haus Luxemburg.",
+      "yolande-of-vianden": "Die mittelalterliche Priorin von Marienthal.",
+      "michel-rodange": "Der Luxemburger Schriftsteller hinter Renert.",
+      "kleeschen": "Der heilige Nikolaus, der festliche Gaben bringt.",
+      "boxemannchen": "Eine fröhliche Figur, inspiriert von Briochegebäck."
+    },
+    "names": {
+      "roude-leiw": "Roude Léiw",
+      "melusina": "Melusina",
+      "renert": "Renert",
+      "kropemann": "Kropemann",
+      "siegfried": "Graf Siegfried",
+      "ermesinde": "Gräfin Ermesinde",
+      "john-the-blind": "Johann der Blinde",
+      "henry-vii": "Heinrich VII.",
+      "charlotte": "Großherzogin Charlotte",
+      "dikrecher-iesel": "Dikrecher Iesel",
+      "maus-ketti": "Maus Ketti",
+      "hammelsmarsch": "Hämmelsmarsch-Widder",
+      "charles-iv": "Karl IV.",
+      "sigismund": "Sigismund",
+      "yolande-of-vianden": "Yolanda von Vianden",
+      "michel-rodange": "Michel Rodange",
+      "kleeschen": "Kleeschen",
+      "boxemannchen": "Boxemännchen"
+    }
   }
 }

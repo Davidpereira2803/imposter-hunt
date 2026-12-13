@@ -35,6 +35,10 @@ Your goal: give hints, discuss, and vote out the impostor before they can figure
 
 ## Features
 
+* **Player avatars** — choose from 18 Luxembourg-inspired characters, with saved
+  preferences, offline artwork and portraits throughout gameplay and rankings.
+  See the [avatar implementation and release plan](docs/AVATARS.md).
+
 * **Pass-and-play multiplayer** — one device for all players.
 * **Special roles system** *(NEW)* — Jester and Sheriff add strategic depth (4+ players required).
 * **Role inspection ability** *(NEW)* — Sheriff can reveal one player's true role.
@@ -257,7 +261,11 @@ This is a personal project, but feedback and suggestions are welcome. Please ope
 
 ## License
 
-Copyright 2026 David Pereira — All rights reserved.
+Provided by [PearLabs, S.à r.l.-S](https://pearlabs.lu), Luxembourg.
+
+Support: [contact@pearlabs.lu](mailto:contact@pearlabs.lu)
+
+Copyright 2026 PearLabs, S.à r.l.-S — All rights reserved.
 
 This software and associated documentation files may not be copied, modified, merged, published, distributed, sublicensed, or sold without express written permission from the author.
 

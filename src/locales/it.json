@@ -11,7 +11,8 @@
     "success": "Successo",
     "error": "Errore",
     "ok": "OK",
-    "tapToClose": "Tocca ovunque per chiudere"
+    "tapToClose": "Tocca ovunque per chiudere",
+    "loading": "Caricamento…"
   },
   "home": {
     "title": "Chi è il Munkeler?",
@@ -123,6 +124,8 @@
     "sessionStandings": "Vedi classifica sessione"
   },
   "settings": {
+    "contactPublisher": "Contatta PearLabs",
+    "publisher": "Un gioco di PearLabs",
     "title": "Impostazioni",
     "language": "Lingua",
     "help": "Aiuto",
@@ -266,8 +269,15 @@
     },
     "step8": {
       "title": "Condizioni di Vittoria",
-      "description": "• I civili vincono eliminando il Munkeler\n• Il Munkeler vince indovinando la parola o sopravvivendo fino a 2 giocatori\n• Il Giullare vince se viene eliminato\n• Lo Sceriffo aiuta i civili con l'ispezione",
+      "description": "• Eliminate il Munkeler con il voto. Vincete se sbaglia o rinuncia al tentativo finale.\n• Vinci indovinando la parola o rimanendo tra gli ultimi due giocatori.\n• Vinci da solo se il gruppo ti elimina con il voto.\n• Vinci con i civili. Controlla il ruolo di un giocatore una volta per partita.",
       "tip": "Divertiti e buona fortuna!"
+    },
+    "avatarHelp": "Nella preparazione, tocca il nome o il ritratto di un giocatore per scegliere tra 18 avatar. Guarda il tuo ruolo in segreto e nascondilo prima di passare il telefono.",
+    "wins": {
+      "civilian": "Eliminate il Munkeler con il voto. Vincete se sbaglia o rinuncia al tentativo finale.",
+      "imposter": "Vinci indovinando la parola o rimanendo tra gli ultimi due giocatori.",
+      "jester": "Vinci da solo se il gruppo ti elimina con il voto.",
+      "sheriff": "Vinci con i civili. Controlla il ruolo di un giocatore una volta per partita."
     }
   },
   "vote": {
@@ -302,7 +312,6 @@
     "removeWord": "Rimuovi parola",
     "saveWords": "Salva parole",
     "discardDraft": "Scarta bozza",
-
     "title": "Generatore di Argomenti IA",
     "dailyGenerations": "Generazioni Giornaliere",
     "limitReached": "Limite Raggiunto",
@@ -407,5 +416,52 @@
     "civilianBonus": "+2 per la vittoria dei civili o dello sceriffo",
     "imposterBonus": "+3 per la vittoria del Munkeler",
     "jesterBonus": "+4 per la vittoria in solitaria del giullare"
+  },
+  "avatars": {
+    "choose": "Scegli un avatar",
+    "change": "Cambia avatar",
+    "use": "Usa avatar",
+    "removePlayer": "Rimuovi giocatore",
+    "cosmetic": "Solo per divertimento: il tuo avatar non cambia mai il tuo ruolo segreto.",
+    "descriptions": {
+      "roude-leiw": "Il leone rosso del Lussemburgo.",
+      "melusina": "La leggendaria sirena dell’Alzette.",
+      "renert": "L’astuta volpe del racconto di Michel Rodange.",
+      "kropemann": "Uno spirito dell’acqua del folclore lussemburghese.",
+      "siegfried": "Il conte legato alle origini del Lussemburgo.",
+      "ermesinde": "Concesse la carta delle libertà alla città di Lussemburgo nel 1244.",
+      "john-the-blind": "Conte di Lussemburgo e re di Boemia.",
+      "henry-vii": "Un imperatore della Casa di Lussemburgo.",
+      "charlotte": "Un simbolo dell’indipendenza del Lussemburgo.",
+      "dikrecher-iesel": "L’asino, mascotte di Diekirch.",
+      "maus-ketti": "La topolina di campagna del racconto di Auguste Liesch.",
+      "hammelsmarsch": "Ispirato al corteo musicale lussemburghese con le pecore.",
+      "charles-iv": "Elevò il Lussemburgo a ducato nel 1354.",
+      "sigismund": "L’ultimo imperatore della Casa di Lussemburgo.",
+      "yolande-of-vianden": "La priora medievale di Marienthal.",
+      "michel-rodange": "Lo scrittore lussemburghese autore di Renert.",
+      "kleeschen": "San Nicola, che porta i doni delle feste.",
+      "boxemannchen": "Un allegro personaggio ispirato alle brioche."
+    },
+    "names": {
+      "roude-leiw": "Roude Léiw",
+      "melusina": "Melusina",
+      "renert": "Renert",
+      "kropemann": "Kropemann",
+      "siegfried": "Conte Sigfrido",
+      "ermesinde": "Contessa Ermesinda",
+      "john-the-blind": "Giovanni il Cieco",
+      "henry-vii": "Enrico VII",
+      "charlotte": "Granduchessa Carlotta",
+      "dikrecher-iesel": "Dikrecher Iesel",
+      "maus-ketti": "Maus Ketti",
+      "hammelsmarsch": "Ariete del Hämmelsmarsch",
+      "charles-iv": "Carlo IV",
+      "sigismund": "Sigismondo",
+      "yolande-of-vianden": "Iolanda di Vianden",
+      "michel-rodange": "Michel Rodange",
+      "kleeschen": "Kleeschen",
+      "boxemannchen": "Boxemännchen"
+    }
   }
 }

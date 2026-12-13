@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { Alert, AppState } from "react-native";
+import React, { useCallback, useEffect, useState } from "react";
+import { Alert, AppState, View } from "react-native";
 import { Stack, usePathname, useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useKeepAwake } from "expo-keep-awake";
@@ -69,6 +69,8 @@ function SessionReminder() {
 }
 
 export default function RootLayout() {
+  const [launchComplete, setLaunchComplete] = useState(false);
+  const finishLaunch = useCallback(() => setLaunchComplete(true), []);
   const [isReady, setIsReady] = useState(false);
   const [showTutorial, setShowTutorial] = useState(false);
   const [tutorialChecked, setTutorialChecked] = useState(false);
@@ -127,12 +129,10 @@ export default function RootLayout() {
     })();
   }, []);
 
-  if (!isReady) {
-    return <LoadingScreen />;
-  }
-
   return (
     <SafeAreaProvider>
+      <View style={{ flex: 1, backgroundColor: palette.bg }}>
+      {isReady && <View style={{ flex: 1 }} accessibilityElementsHidden={!launchComplete} importantForAccessibility={launchComplete ? "auto" : "no-hide-descendants"}>
       <AdConsentProvider>
         <SessionReminder />
         <StatusBar style="light" backgroundColor={palette.bg} />
@@ -151,6 +151,9 @@ export default function RootLayout() {
           />
         </SafeAreaView>
       </AdConsentProvider>
+      </View>}
+      {!launchComplete && <LoadingScreen ready={isReady} onFinished={finishLaunch} />}
+      </View>
     </SafeAreaProvider>
   );
 }

@@ -1,10 +1,10 @@
-title: "Imposter Hunt"
+title: "The Munkeler by PearLabs"
 description: "The ultimate social deduction game! Find the imposter before it's too late!"
 baseurl: "/imposter-hunt"
-url: "https://davidpereira2803.github.io"
+url: "https://pearlabs.dev"
 
 author:
-  name: "David Pereira"
+  name: "PearLabs"
   github: "davidpereira2803"
 
 markdown: kramdown

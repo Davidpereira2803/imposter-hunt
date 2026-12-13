@@ -11,7 +11,8 @@
     "success": "Succès",
     "error": "Erreur",
     "ok": "OK",
-    "tapToClose": "Appuyez n'importe où pour fermer"
+    "tapToClose": "Appuyez n'importe où pour fermer",
+    "loading": "Chargement…"
   },
   "home": {
     "title": "Qui est le Munkeler?",
@@ -123,6 +124,8 @@
     "sessionStandings": "Voir le classement"
   },
   "settings": {
+    "contactPublisher": "Contacter PearLabs",
+    "publisher": "Un jeu de PearLabs",
     "title": "Paramètres",
     "language": "Langue",
     "help": "Aide",
@@ -266,8 +269,15 @@
     },
     "step8": {
       "title": "Conditions de Victoire",
-      "description": "• Les civils gagnent en éliminant le Munkeler\n• Le Munkeler gagne en devinant le mot ou en survivant jusqu'aux 2 derniers\n• Le Bouffon gagne en se faisant éliminer\n• Le Shérif aide les civils à trouver le Munkeler",
+      "description": "• Éliminez le Munkeler par vote, puis gagnez si sa dernière réponse est fausse ou s’il passe.\n• Gagnez en devinant le mot ou en restant parmi les deux derniers joueurs.\n• Gagnez seul si le groupe vous élimine par vote.\n• Gagnez avec les civils. Inspectez le rôle d’un joueur une seule fois par partie.",
       "tip": "Bonne chance et amusez-vous bien !"
+    },
+    "avatarHelp": "Dans la préparation, touchez le nom ou le portrait d’un joueur pour choisir parmi 18 avatars. Regardez votre rôle en secret, puis masquez-le avant de passer le téléphone.",
+    "wins": {
+      "civilian": "Éliminez le Munkeler par vote, puis gagnez si sa dernière réponse est fausse ou s’il passe.",
+      "imposter": "Gagnez en devinant le mot ou en restant parmi les deux derniers joueurs.",
+      "jester": "Gagnez seul si le groupe vous élimine par vote.",
+      "sheriff": "Gagnez avec les civils. Inspectez le rôle d’un joueur une seule fois par partie."
     }
   },
   "vote": {
@@ -302,7 +312,6 @@
     "removeWord": "Supprimer le mot",
     "saveWords": "Sauvegarder les mots",
     "discardDraft": "Supprimer le brouillon",
-
     "title": "Créateur de Thèmes IA",
     "dailyGenerations": "Générations Quotidiennes",
     "limitReached": "Limite Atteinte",
@@ -407,5 +416,52 @@
     "civilianBonus": "+2 pour une victoire des civils ou du shérif",
     "imposterBonus": "+3 pour une victoire du Munkeler",
     "jesterBonus": "+4 pour la victoire solo du Bouffon"
+  },
+  "avatars": {
+    "choose": "Choisir un avatar",
+    "change": "Changer d’avatar",
+    "use": "Utiliser cet avatar",
+    "removePlayer": "Retirer le joueur",
+    "cosmetic": "Pour le plaisir — votre avatar ne change jamais votre rôle secret.",
+    "descriptions": {
+      "roude-leiw": "Le lion rouge du Luxembourg.",
+      "melusina": "La sirène légendaire de l’Alzette.",
+      "renert": "Le renard rusé du récit de Michel Rodange.",
+      "kropemann": "Un esprit des eaux du folklore luxembourgeois.",
+      "siegfried": "Le comte associé aux origines du Luxembourg.",
+      "ermesinde": "Accorda sa charte à la ville de Luxembourg en 1244.",
+      "john-the-blind": "Comte de Luxembourg et roi de Bohême.",
+      "henry-vii": "Un empereur de la maison de Luxembourg.",
+      "charlotte": "Un symbole de l’indépendance du Luxembourg.",
+      "dikrecher-iesel": "L’âne, mascotte de Diekirch.",
+      "maus-ketti": "La souris des champs du récit d’Auguste Liesch.",
+      "hammelsmarsch": "Inspiré du cortège musical de moutons luxembourgeois.",
+      "charles-iv": "Éleva le Luxembourg au rang de duché en 1354.",
+      "sigismund": "Le dernier empereur de la maison de Luxembourg.",
+      "yolande-of-vianden": "La prieure médiévale de Marienthal.",
+      "michel-rodange": "L’écrivain luxembourgeois auteur de Renert.",
+      "kleeschen": "Saint Nicolas, qui apporte les cadeaux de fête.",
+      "boxemannchen": "Un personnage joyeux inspiré des brioches."
+    },
+    "names": {
+      "roude-leiw": "Roude Léiw",
+      "melusina": "Melusina",
+      "renert": "Renert",
+      "kropemann": "Kropemann",
+      "siegfried": "Comte Sigefroid",
+      "ermesinde": "Comtesse Ermesinde",
+      "john-the-blind": "Jean l’Aveugle",
+      "henry-vii": "Henri VII",
+      "charlotte": "Grande-Duchesse Charlotte",
+      "dikrecher-iesel": "Dikrecher Iesel",
+      "maus-ketti": "Maus Ketti",
+      "hammelsmarsch": "Bélier du Hämmelsmarsch",
+      "charles-iv": "Charles IV",
+      "sigismund": "Sigismond",
+      "yolande-of-vianden": "Yolande de Vianden",
+      "michel-rodange": "Michel Rodange",
+      "kleeschen": "Kleeschen",
+      "boxemannchen": "Boxemännchen"
+    }
   }
 }

@@ -10,6 +10,7 @@ import { Icon } from "../src/constants/icons";
 import { palette, radii, space, type } from "../src/constants/theme";
 import { useTranslation } from "../src/lib/useTranslation";
 import { sortPlayerScores, useSessionStore } from "../src/store/sessionStore";
+import PlayerAvatar from "../src/components/PlayerAvatar";
 
 const dateLabel = (timestamp, locale) => {
   if (!timestamp) return "";
@@ -31,6 +32,7 @@ function RankingList({ scores, t, emptyLabel }) {
           <View style={[styles.rankBadge, index === 0 && styles.topRankBadge]}>
             <Text style={[styles.rankText, index === 0 && styles.topRankText]}>{index + 1}</Text>
           </View>
+          <PlayerAvatar avatarId={player.avatarId} playerName={player.name} size={40} />
           <View style={styles.playerCopy}>
             <Text style={styles.playerName} numberOfLines={1}>{player.name}</Text>
             <Text style={styles.playerMeta}>

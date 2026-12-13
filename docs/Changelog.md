@@ -7,6 +7,22 @@ title: Changelog - Version History
 
 All notable changes to The Munkeler are documented here.
 
+## 1.1.3 — Release candidate: Luxembourg player avatars and role portraits
+
+- PearLabs publisher credit in all seven app languages, company support in Settings, and updated documentation contact details.
+
+- Animated app opening with the lion Munkeler, Melusina and Renert; once per launch, with a Reduce Motion fallback.
+
+- Subtle avatar selection pops, tutorial portrait entrances and a winner bounce, respecting Reduce Motion.
+- Visual How to Play: avatar selection guidance, larger role portraits, and illustrated win conditions in all seven languages.
+- Illustrated lion Munkeler, Sheriff and Jester portraits throughout role screens and tutorial.
+- Choose from 18 illustrated avatars in player setup, with character descriptions.
+- Saved choices follow players through gameplay and appear in session rankings.
+- All portraits are bundled for offline play; existing players and scores are preserved.
+- Avatar controls, names and descriptions are available in all seven app languages.
+
+Implementation details and remaining release steps: [Player avatars](AVATARS.md).
+
 ---
 
 ## [v1.1.0] - Gameplay Flow & Balance Update

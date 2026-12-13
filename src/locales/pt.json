@@ -11,7 +11,8 @@
     "success": "Sucesso",
     "error": "Erro",
     "ok": "OK",
-    "tapToClose": "Toque em qualquer lugar para fechar"
+    "tapToClose": "Toque em qualquer lugar para fechar",
+    "loading": "A carregar…"
   },
   "home": {
     "title": "Quem é o Munkeler?",
@@ -123,6 +124,8 @@
     "sessionStandings": "Ver classificação da sessão"
   },
   "settings": {
+    "contactPublisher": "Contactar a PearLabs",
+    "publisher": "Um jogo da PearLabs",
     "title": "Configurações",
     "language": "Idioma",
     "help": "Ajuda",
@@ -266,8 +269,15 @@
     },
     "step8": {
       "title": "Condições de Vitória",
-      "description": "• Civis: eliminam o Munkeler\n• Munkeler: adivinha a palavra ou sobrevive até restarem 2\n• Bobo: vence se for eliminado\n• Xerife: ajuda os civis com a inspeção",
+      "description": "• Eliminem o Munkeler por votação. Ganham se ele falhar ou passar a tentativa final.\n• Ganha ao adivinhar a palavra ou ao ficar entre os dois últimos jogadores.\n• Ganha sozinho se o grupo te eliminar por votação.\n• Ganha com os civis. Podes verificar o papel de um jogador uma vez por jogo.",
       "tip": "Boa sorte e divirta-se!"
+    },
+    "avatarHelp": "Na preparação, toca no nome ou retrato de um jogador para escolher entre 18 avatares. Vê o teu papel em segredo e esconde-o antes de passar o telemóvel.",
+    "wins": {
+      "civilian": "Eliminem o Munkeler por votação. Ganham se ele falhar ou passar a tentativa final.",
+      "imposter": "Ganha ao adivinhar a palavra ou ao ficar entre os dois últimos jogadores.",
+      "jester": "Ganha sozinho se o grupo te eliminar por votação.",
+      "sheriff": "Ganha com os civis. Podes verificar o papel de um jogador uma vez por jogo."
     }
   },
   "vote": {
@@ -302,7 +312,6 @@
     "removeWord": "Remover palavra",
     "saveWords": "Guardar palavras",
     "discardDraft": "Descartar rascunho",
-
     "title": "Criador de Temas com IA",
     "dailyGenerations": "Gerações Diárias",
     "limitReached": "Limite Atingido",
@@ -407,5 +416,52 @@
     "civilianBonus": "+2 por uma vitória dos civis ou do xerife",
     "imposterBonus": "+3 por uma vitória do Munkeler",
     "jesterBonus": "+4 pela vitória a solo do bobo da corte"
+  },
+  "avatars": {
+    "choose": "Escolher avatar",
+    "change": "Mudar avatar",
+    "use": "Usar avatar",
+    "removePlayer": "Remover jogador",
+    "cosmetic": "Só por diversão — o avatar nunca altera o teu papel secreto.",
+    "descriptions": {
+      "roude-leiw": "O leão vermelho do Luxemburgo.",
+      "melusina": "A sereia lendária do Alzette.",
+      "renert": "A raposa astuta do conto de Michel Rodange.",
+      "kropemann": "Um espírito da água do folclore luxemburguês.",
+      "siegfried": "O conde associado às origens do Luxemburgo.",
+      "ermesinde": "Concedeu a carta de liberdade à cidade do Luxemburgo em 1244.",
+      "john-the-blind": "Conde do Luxemburgo e rei da Boémia.",
+      "henry-vii": "Um imperador da Casa de Luxemburgo.",
+      "charlotte": "Um símbolo da independência do Luxemburgo.",
+      "dikrecher-iesel": "O burro, mascote de Diekirch.",
+      "maus-ketti": "A ratinha do campo do conto de Auguste Liesch.",
+      "hammelsmarsch": "Inspirado no cortejo musical luxemburguês com ovelhas.",
+      "charles-iv": "Elevou o Luxemburgo a ducado em 1354.",
+      "sigismund": "O último imperador da Casa de Luxemburgo.",
+      "yolande-of-vianden": "A prioresa medieval de Marienthal.",
+      "michel-rodange": "O escritor luxemburguês que criou Renert.",
+      "kleeschen": "São Nicolau, que traz os presentes festivos.",
+      "boxemannchen": "Uma personagem alegre inspirada nos brioches."
+    },
+    "names": {
+      "roude-leiw": "Roude Léiw",
+      "melusina": "Melusina",
+      "renert": "Renert",
+      "kropemann": "Kropemann",
+      "siegfried": "Conde Siegfried",
+      "ermesinde": "Condessa Ermesinde",
+      "john-the-blind": "João, o Cego",
+      "henry-vii": "Henrique VII",
+      "charlotte": "Grã-Duquesa Charlotte",
+      "dikrecher-iesel": "Dikrecher Iesel",
+      "maus-ketti": "Maus Ketti",
+      "hammelsmarsch": "Carneiro do Hämmelsmarsch",
+      "charles-iv": "Carlos IV",
+      "sigismund": "Sigismundo",
+      "yolande-of-vianden": "Iolanda de Vianden",
+      "michel-rodange": "Michel Rodange",
+      "kleeschen": "Kleeschen",
+      "boxemannchen": "Boxemännchen"
+    }
   }
 }

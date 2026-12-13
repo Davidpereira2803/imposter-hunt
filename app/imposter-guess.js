@@ -1,3 +1,4 @@
+import RolePortrait from "../src/components/RolePortrait";
 import { useState, useEffect, useRef } from "react";
 import {
   View,
@@ -20,6 +21,7 @@ import Title from "../src/components/ui/Title";
 import Button from "../src/components/ui/Button";
 import Input from "../src/components/ui/Input";
 import Card from "../src/components/ui/Card";
+import { GamePlayerAvatar } from "../src/components/PlayerAvatar";
 import { space, palette, type } from "../src/constants/theme";
 
 export default function ImposterGuess() {
@@ -156,6 +158,8 @@ export default function ImposterGuess() {
 
           <Animated.View entering={FadeInUp.duration(280).reduceMotion(ReduceMotion.System)}>
           <Card style={styles.infoCard}>
+            <RolePortrait role="imposter" size={104} />
+            <GamePlayerAvatar playerName={players?.[imposterIndex]} size={72} style={{ alignSelf: "center", marginBottom: space.sm }} />
             <Text style={styles.imposterLabel}>{t("role.imposter", "Imposter")}</Text>
             <Text style={styles.imposterName}>{imposterName}</Text>
             <Text style={styles.instruction}>

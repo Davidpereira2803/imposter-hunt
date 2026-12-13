@@ -1,3 +1,5 @@
+import PortraitMotion from "../src/components/PortraitMotion";
+import RolePortrait from "../src/components/RolePortrait";
 import React, { useEffect, useRef, useState } from "react";
 import { Text, StyleSheet, BackHandler, Alert, ScrollView } from "react-native";
 import Animated, { FadeInUp, ZoomIn, ReduceMotion } from "react-native-reanimated";
@@ -5,6 +7,8 @@ import { useRouter, useLocalSearchParams } from "expo-router";
 import * as Haptics from "expo-haptics";
 import { useGameStore } from "../src/store/gameStore";
 import { useSessionStore } from "../src/store/sessionStore";
+import PlayerAvatar from "../src/components/PlayerAvatar";
+import { getPlayerAvatarId } from "../src/data/avatars";
 import Screen from "../src/components/ui/Screen";
 import Title from "../src/components/ui/Title";
 import Button from "../src/components/ui/Button";
@@ -17,7 +21,7 @@ export default function Results() {
   const router = useRouter();
   const { t } = useTranslation();
   const { winner, eliminatedPlayer } = useLocalSearchParams();
-  const { players, imposterIndex, secretWord, matchId, roles, startMatch, resetMatch } = useGameStore();
+  const { players, playerAvatars, imposterIndex, secretWord, matchId, roles, startMatch, resetMatch } = useGameStore();
   const activeSession = useSessionStore((state) => state.activeSession);
   const recordMatchResult = useSessionStore((state) => state.recordMatchResult);
   const [completedGame] = useState(() => ({
@@ -25,6 +29,7 @@ export default function Results() {
     imposterName: players?.[imposterIndex],
     matchId,
     players,
+    playerAvatars,
     roles,
     imposterIndex,
   }));
@@ -41,6 +46,7 @@ export default function Results() {
       matchId: completedGame.matchId,
       winner: winnerKey,
       players: completedGame.players,
+      playerAvatars: completedGame.playerAvatars,
       roles: completedGame.roles,
       imposterIndex: completedGame.imposterIndex,
     });
@@ -127,12 +133,13 @@ export default function Results() {
     <Screen>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Animated.View entering={ZoomIn.duration(360).reduceMotion(ReduceMotion.System)} style={styles.header}>
-          <Icon 
-            name={icon} 
-            size={100} 
-            color={color}
-            style={styles.icon}
-          />
+          <PortraitMotion variant="winner" delay={380}>
+          {winnerKey === "imposter" || winnerKey === "jester" ? (
+            <RolePortrait role={winnerKey} size={120} style={styles.icon} />
+          ) : (
+            <Icon name={icon} size={100} color={color} style={styles.icon} />
+          )}
+          </PortraitMotion>
           <Title 
             variant="h1" 
             style={[styles.outcome, imposterWon ? styles.imposterWin : styles.civilianWin]}
@@ -149,7 +156,9 @@ export default function Results() {
           </Card>
 
           <Card style={styles.infoCard}>
+            <RolePortrait role="imposter" size={80} />
             <Text style={styles.label}>{t("results.theImposter", "The Imposter")}</Text>
+            <PlayerAvatar avatarId={getPlayerAvatarId(completedGame.playerAvatars, completedGame.imposterName)} size={80} style={{ marginBottom: space.sm }} testID="result-avatar" />
             <Text style={[styles.imposterText]}>{imposterName}</Text>
           </Card>
         </Animated.View>

@@ -1,0 +1,43 @@
+{
+  "tool": "Built-in image_gen",
+  "styleReference": "roude-leiw.png",
+  "transparent_background": true,
+  "avatars": [
+    {
+      "id": "charles-iv",
+      "name": "Charles IV",
+      "file": "charles-iv.png",
+      "prompt": "Create ONE standalone square player avatar for The Munkeler. The attached red lion is a STYLE REFERENCE ONLY: match its polished playful storybook painted illustration, bold dark outlines, rich colours, soft brush texture, expressive eyes, friendly personality, head-and-shoulders composition. Draw the NEW subject described below, not a lion or lion hybrid. Consistent collection quality. Single centered portrait with the whole head, hair, headwear and accessories inside canvas with safe padding; strong silhouette readable at small size. Transparent background. No text, labels, frame, UI, watermark, extra characters or scene. Historical people are respectful imaginative stylisations, not documentary likenesses. Charles IV, scholarly medieval emperor of the House of Luxembourg. Thoughtful mature human man with short dark hair and close-trimmed dark beard, gold medieval crown with distinctive upright leaf-shaped points, burgundy and ivory robes, closed leather-bound book tucked beside his shoulder. Intelligent gentle smile, subtly raised eyebrow. Compact beard and scholarly book distinguish him from other kings."
+    },
+    {
+      "id": "sigismund",
+      "name": "Sigismund",
+      "file": "sigismund.png",
+      "prompt": "Create ONE standalone square player avatar for The Munkeler. The attached red lion is a STYLE REFERENCE ONLY: match its polished playful storybook painted illustration, bold dark outlines, rich colours, soft brush texture, expressive eyes, friendly personality, head-and-shoulders composition. Draw the NEW subject described below, not a lion or lion hybrid. Consistent collection quality. Single centered portrait with the whole head, hair, headwear and accessories inside canvas with safe padding; strong silhouette readable at small size. Transparent background. No text, labels, frame, UI, watermark, extra characters or scene. Historical people are respectful imaginative stylisations, not documentary likenesses. Sigismund, medieval emperor of the House of Luxembourg. Older human man with long flowing silver-white beard, expressive kind eyes and prominent curved moustache. Deep forest-green mantle with gold edging, distinctive fur-trimmed burgundy royal cap with a gold circlet. Confident knowing smile. Strong silver beard silhouette, visually unlike the dark-bearded younger rulers."
+    },
+    {
+      "id": "yolande-of-vianden",
+      "name": "Yolande of Vianden",
+      "file": "yolande-of-vianden.png",
+      "prompt": "Create ONE standalone square player avatar for The Munkeler. The attached red lion is a STYLE REFERENCE ONLY: match its polished playful storybook painted illustration, bold dark outlines, rich colours, soft brush texture, expressive eyes, friendly personality, head-and-shoulders composition. Draw the NEW subject described below, not a lion or lion hybrid. Consistent collection quality. Single centered portrait with the whole head, hair, headwear and accessories inside canvas with safe padding; strong silhouette readable at small size. Transparent background. No text, labels, frame, UI, watermark, extra characters or scene. Historical people are respectful imaginative stylisations, not documentary likenesses. Yolande of Vianden, medieval Dominican prioress. Adult human woman with thoughtful warm face, simple black veil, white wimple framing her face and neck, modest cream and black religious habit. A small ochre medieval manuscript beside her shoulder. Warm quiet confident smile, expressive eyebrows. No crown, jewellery or regal dress. Friendly respectful character with strong simple black-and-white silhouette."
+    },
+    {
+      "id": "michel-rodange",
+      "name": "Michel Rodange",
+      "file": "michel-rodange.png",
+      "prompt": "Create ONE standalone square player avatar for The Munkeler. The attached red lion is a STYLE REFERENCE ONLY: match its polished playful storybook painted illustration, bold dark outlines, rich colours, soft brush texture, expressive eyes, friendly personality, head-and-shoulders composition. Draw the NEW subject described below, not a lion or lion hybrid. Consistent collection quality. Single centered portrait with the whole head, hair, headwear and accessories inside canvas with safe padding; strong silhouette readable at small size. Transparent background. No text, labels, frame, UI, watermark, extra characters or scene. Historical people are respectful imaginative stylisations, not documentary likenesses. Michel Rodange, nineteenth-century Luxembourg writer. Human middle-aged man with high broad forehead, receding brown hair at temples, substantial brown moustache and short beard, thoughtful lively eyes. Dark charcoal nineteenth-century coat over ochre waistcoat and cream shirt, modest dark bow tie. A writing quill and closed terracotta book beside his shoulder. Wry friendly poet's smile. No crown, no fantasy robes, no fox head."
+    },
+    {
+      "id": "kleeschen",
+      "name": "Kleeschen",
+      "file": "kleeschen.png",
+      "prompt": "Create ONE standalone square player avatar for The Munkeler. The attached red lion is a STYLE REFERENCE ONLY: match its polished playful storybook painted illustration, bold dark outlines, rich colours, soft brush texture, expressive eyes, friendly personality, head-and-shoulders composition. Draw the NEW subject described below, not a lion or lion hybrid. Consistent collection quality. Single centered portrait with the whole head, hair, headwear and accessories inside canvas with safe padding; strong silhouette readable at small size. Transparent background. No text, labels, frame, UI, watermark, extra characters or scene. Historical people are respectful imaginative stylisations, not documentary likenesses. Kleeschen, Luxembourg Saint Nicholas festive figure. Kind elderly human man with flowing white beard, warm smiling eyes, tall red bishop's mitre with simple gold trim and cross, red and cream bishop robes. Small curved gold crozier beside his shoulder. Warm welcoming smile and rosy cheeks. Clearly Saint Nicholas with a mitre, not Santa's floppy hat. Entire mitre visible."
+    },
+    {
+      "id": "boxemannchen",
+      "name": "Boxemännchen",
+      "file": "boxemannchen.png",
+      "prompt": "Create ONE standalone square player avatar for The Munkeler. The attached red lion is a STYLE REFERENCE ONLY: match its polished playful storybook painted illustration, bold dark outlines, rich colours, soft brush texture, expressive eyes, friendly personality, head-and-shoulders composition. Draw the NEW subject described below, not a lion or lion hybrid. Consistent collection quality. Single centered portrait with the whole head, hair, headwear and accessories inside canvas with safe padding; strong silhouette readable at small size. Transparent background. No text, labels, frame, UI, watermark, extra characters or scene. Historical people are respectful imaginative stylisations, not documentary likenesses. Boxemännchen, an original adorable anthropomorphic Luxembourg person-shaped brioche pastry. Golden baked bread character with softly rounded head, plump simple bread shoulders and small rounded bread arms, shiny warm amber crust, subtle baked texture, two dark raisin eyes with lively highlights, curved friendly smile, tiny red neck bow. Playful cheeky expression. No hair, hat or crown. Brioche bread rather than gingerbread: no white icing outline, no candy decorations. Frame as a rounded upper-body portrait matching the other avatars."
+    }
+  ]
+}

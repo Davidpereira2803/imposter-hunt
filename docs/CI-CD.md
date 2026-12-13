@@ -71,7 +71,7 @@ Configure these in the Expo dashboard's **production** environment, as used by t
 
 These values are compiled into the mobile app; storing them as CI/EAS secrets does not make them private from app users. A privileged backend/provider key must remain on the backend. Confirm the API key is appropriate for distribution in a client app.
 
-Before the first release, review `app.json`: the iOS AdMob application ID currently uses Google's sample ID (`ca-app-pub-3940256099942544~1458002511`). Supply your actual iOS AdMob app ID if production ads are intended. This is separate from the ad unit IDs above.
+The owner confirmed the production iOS AdMob application ID on December 13, 2026: `ca-app-pub-5142881516526777~4143215591`. It is configured in `app.json`. This app ID is separate from the banner and rewarded ad unit IDs above.
 
 ## Monthly release
 

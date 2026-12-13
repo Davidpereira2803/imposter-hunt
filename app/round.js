@@ -1,3 +1,4 @@
+import RolePortrait from "../src/components/RolePortrait";
 import React, { useState, useEffect, useRef } from "react";
 import { View, Text, StyleSheet, Alert, BackHandler, TouchableOpacity, ScrollView, Modal } from "react-native";
 import { useRouter } from "expo-router";
@@ -6,6 +7,7 @@ import { BlurView } from "expo-blur";
 import * as Haptics from "expo-haptics";
 import { useGameStore } from "../src/store/gameStore";
 import HUD from "../src/components/HUD";
+import { GamePlayerAvatar } from "../src/components/PlayerAvatar";
 import CircularTimer from "../src/components/ui/CircularTimer";
 import ModalFrame from "../src/components/ui/ModalFrame";
 import Screen from "../src/components/ui/Screen";
@@ -335,8 +337,11 @@ export default function Round() {
                   activeOpacity={0.7}
                 >
                   <Card style={styles.playerCard}>
-                    <View style={styles.playerNumberBadge}>
-                      <Text style={styles.playerNumberText}>{idx + 1}</Text>
+                    <View>
+                      <GamePlayerAvatar playerName={player.name} size={48} />
+                      <View style={styles.playerNumberBadge}>
+                        <Text style={styles.playerNumberText}>{idx + 1}</Text>
+                      </View>
                     </View>
                     <Text
                       style={styles.playerCardName}
@@ -440,13 +445,10 @@ export default function Round() {
                 </TouchableOpacity>
 
                 <View style={[styles.roleIconContainer, roleConfig.bgStyle]}>
-                  <Icon 
-                    name={roleConfig.icon} 
-                    size={64} 
-                    color={roleConfig.color} 
-                  />
+                  <RolePortrait role={playerRole} size={104} />
                 </View>
 
+                <GamePlayerAvatar playerName={selectedPlayer?.name} size={64} style={{ alignSelf: "center" }} />
                 <Text style={styles.modalPlayerName}>
                   {selectedPlayer?.name}
                 </Text>
@@ -491,7 +493,7 @@ export default function Round() {
               style={styles.sheriffModalContent}
             >
               <View style={styles.sheriffModalHeader}>
-                <Icon name="shield-star" size={40} color={roleColors.sheriff} />
+                <RolePortrait role="sheriff" size={72} />
                 <Text style={styles.sheriffModalTitle}>
                   {t("role.sheriffAbility", "Inspect Player")}
                 </Text>
@@ -509,6 +511,7 @@ export default function Round() {
                       onPress={() => handleSheriffCheck(player)}
                       style={styles.sheriffPlayerCard}
                     >
+                      <GamePlayerAvatar playerName={player.name} size={40} style={{ marginRight: space.sm }} />
                       <Text style={styles.sheriffPlayerName}>{player.name}</Text>
                       <Icon name="arrow-right" size={20} color={palette.textDim} />
                     </TouchableOpacity>
@@ -553,6 +556,7 @@ export default function Round() {
                   </Text>
                 </View>
 
+                <GamePlayerAvatar playerName={sheriffCheckResult?.playerName} size={64} style={{ alignSelf: "center" }} />
                 <Text style={styles.sheriffResultPlayerName}>
                   {sheriffCheckResult?.playerName}
                 </Text>
@@ -563,26 +567,22 @@ export default function Round() {
                   const checkedRole = sheriffCheckResult?.role;
                   let roleLabel = "";
                   let roleColor = palette.text;
-                  let roleIcon = "account";
 
                   if (checkedRole === "imposter") {
                     roleLabel = t("role.imposter", "IMPOSTER");
                     roleColor = palette.danger;
-                    roleIcon = "incognito";
                   } else if (checkedRole === "jester") {
                     roleLabel = t("role.jester", "JESTER");
                     roleColor = roleColors.jester;
-                    roleIcon = "emoticon-devil";
                   } else {
                     roleLabel = t("role.civilian", "CIVILIAN");
                     roleColor = palette.success;
-                    roleIcon = "account";
                   }
 
                   return (
                     <>
                       <View style={[styles.sheriffResultRoleIcon, { backgroundColor: `${roleColor}20` }]}>
-                        <Icon name={roleIcon} size={56} color={roleColor} />
+                        <RolePortrait role={checkedRole} size={88} />
                       </View>
 
                       <View style={[styles.sheriffResultRoleBadge, { backgroundColor: roleColor }]}>
@@ -663,9 +663,12 @@ const styles = StyleSheet.create({
     position: "relative",
   },
   playerNumberBadge: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
+    position: "absolute",
+    bottom: -4,
+    left: -8,
+    width: 26,
+    height: 26,
+    borderRadius: 13,
     backgroundColor: palette.primary,
     alignItems: "center",
     justifyContent: "center",

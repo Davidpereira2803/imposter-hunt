@@ -10,14 +10,17 @@ export const tutorialSteps = [
   {
     id: 3,
     icon: "skull",
+    role: "imposter",
   },
   {
     id: 4,
     icon: "jester",
+    role: "jester",
   },
   {
     id: 5,
     icon: "sheriff",
+    role: "sheriff",
   },
   {
     id: 6,

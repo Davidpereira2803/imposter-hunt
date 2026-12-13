@@ -1,3 +1,5 @@
+import PortraitMotion from "../src/components/PortraitMotion";
+import RolePortrait from "../src/components/RolePortrait";
 import React, { useRef, useState } from "react";
 import { View, Text, StyleSheet, ScrollView, useWindowDimensions, Pressable } from "react-native";
 import { useRouter } from "expo-router";
@@ -10,6 +12,7 @@ import Title from "../src/components/ui/Title";
 import Button from "../src/components/ui/Button";
 import { space, palette, type } from "../src/constants/theme";
 import { Icon, icons as ICONS } from "../src/constants/icons";
+import PlayerAvatar from "../src/components/PlayerAvatar";
 import IdentityMark from "../src/components/IdentityMark";
 
 const TUTORIAL_SEEN_KEY = "imposter-hunt-tutorial-seen";
@@ -25,6 +28,7 @@ export default function Tutorial() {
   const isLastStep = currentStep === tutorialSteps.length - 1;
 
   const goTo = (index) => {
+    setCurrentStep(index);
     scrollRef.current?.scrollTo({ x: PAGE * index, animated: true });
   };
 
@@ -75,13 +79,14 @@ export default function Tutorial() {
             setPageWidth(width);
             scrollRef.current?.scrollTo({ x: width * currentStep, animated: false });
           }}
+          testID="tutorial-slides"
           onMomentumScrollEnd={(e) => {
             const i = Math.round(e.nativeEvent.contentOffset.x / PAGE);
-            setCurrentStep(i);
+            setCurrentStep(Math.max(0, Math.min(tutorialSteps.length - 1, i)));
           }}
           contentContainerStyle={{ alignItems: "stretch" }}
         >
-          {tutorialSteps.map((step) => {
+          {tutorialSteps.map((step, index) => {
             const iconDef = ICONS[step.icon] || ICONS.gameLogo;
             const stepKey = `step${step.id}`;
             const title = t(`tutorial.${stepKey}.title`, "");
@@ -90,15 +95,50 @@ export default function Tutorial() {
 
             return (
               <ScrollView key={step.id} style={{ width: PAGE }} contentContainerStyle={styles.slide}
-                nestedScrollEnabled showsVerticalScrollIndicator={false}>
-                <View style={styles.iconContainer}>
+                nestedScrollEnabled showsVerticalScrollIndicator={false}
+                accessibilityElementsHidden={index !== currentStep}
+                importantForAccessibility={index === currentStep ? "auto" : "no-hide-descendants"}>
+                <View style={[styles.iconContainer, step.role && styles.roleHero]}>
                   {step.icon === "gameLogo"
                     ? <IdentityMark size={92} />
+                    : step.role ? <PortraitMotion active={index === currentStep}><RolePortrait role={step.role} size={144} /></PortraitMotion>
                     : <Icon name={iconDef.name} size={64} color={palette.primary} />}
                 </View>
 
                 <Text style={styles.stepTitle}>{title}</Text>
-                <Text style={styles.stepDescription}>{description}</Text>
+                {step.id === 8 ? (
+                  <View style={styles.winCards}>
+                    {["civilian", "imposter", "jester", "sheriff"].map((role, roleIndex) => (
+                      <View key={role} style={styles.winCard}>
+                        <PortraitMotion active={index === currentStep} delay={roleIndex * 50}>
+                          <RolePortrait role={role} size={56} />
+                        </PortraitMotion>
+                        <View style={styles.winCopy}>
+                          <Text style={styles.winTitle}>{t(`role.${role}`, role)}</Text>
+                          <Text style={styles.winDescription}>{t(`tutorial.wins.${role}`, "")}</Text>
+                        </View>
+                      </View>
+                    ))}
+                  </View>
+                ) : <Text style={styles.stepDescription}>{description}</Text>}
+
+                {step.id === 2 && (
+                  <View style={styles.avatarExample}>
+                    <View style={styles.avatarRow}>
+                      {["roude-leiw", "melusina", "renert"].map((avatarId, avatarIndex) => (
+                        <View key={avatarId} style={styles.avatarOption}>
+                          <PortraitMotion active={index === currentStep} delay={avatarIndex * 60}>
+                            <PlayerAvatar avatarId={avatarId} size={64} />
+                          </PortraitMotion>
+                          <Text style={styles.avatarName}>{t(`avatars.names.${avatarId}`, avatarId)}</Text>
+                        </View>
+                      ))}
+                    </View>
+                    <Text style={styles.winTitle}>{t("avatars.choose", "Choose an avatar")}</Text>
+                    <Text style={styles.stepDescription}>{t("tutorial.avatarHelp", "")}</Text>
+                    <Text style={styles.avatarNote}>{t("avatars.cosmetic", "Your avatar never changes your secret role.")}</Text>
+                  </View>
+                )}
 
                 {tip && (
                   <View style={styles.tipContainer}>
@@ -189,6 +229,17 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: space.lg,
   },
+  roleHero: { width: 168, height: 168, borderRadius: 84 },
+  avatarExample: { gap: space.sm, marginBottom: space.lg },
+  avatarRow: { flexDirection: "row", justifyContent: "space-around", gap: space.xs },
+  avatarOption: { flex: 1, alignItems: "center", gap: space.xs },
+  avatarName: { color: palette.textDim, fontSize: type.small, textAlign: "center" },
+  avatarNote: { color: palette.textDim, fontSize: type.small, textAlign: "center", lineHeight: 20 },
+  winCards: { gap: space.sm, marginBottom: space.lg },
+  winCard: { flexDirection: "row", alignItems: "center", gap: space.md, backgroundColor: palette.panel, borderRadius: 16, padding: space.md },
+  winCopy: { flex: 1, gap: space.xs },
+  winTitle: { color: palette.text, fontSize: type.body, fontWeight: "800" },
+  winDescription: { color: palette.textDim, fontSize: type.body, lineHeight: 24 },
   stepTitle: {
     color: palette.text,
     fontSize: type.h2,

@@ -18,7 +18,7 @@ import i18n from "../src/lib/i18n";
 import Constants from "expo-constants";
 
 const TUTORIAL_SEEN_KEY = "imposter-hunt-tutorial-seen";
-const PRIVACY_POLICY_URL = "https://davidpereira2803.github.io/imposter-hunt/Privacy";
+const PRIVACY_POLICY_URL = "https://pearlabs.lu/en/games/the-munkeler/privacy";
 const AVAILABLE_LANGUAGES = [
   { code: "en", name: "English" },
   { code: "pt", name: "Português" },
@@ -307,6 +307,19 @@ export default function Settings() {
           />
         </View>
 
+        <Button
+          title={t("settings.contactPublisher", "Contact PearLabs")}
+          onPress={async () => {
+            try {
+              await Linking.openURL("mailto:contact@pearlabs.lu");
+            } catch {
+              Alert.alert("PearLabs", "contact@pearlabs.lu");
+            }
+          }}
+          variant="secondary"
+          size="md"
+        />
+        <Text style={styles.publisher}>{t("settings.publisher", "A game by PearLabs")}</Text>
         <View style={styles.version}>
           <Icon name="information-outline" size={16} color={palette.textDim} />
           <Text style={styles.versionText}>{t("settings.version", "Version")} {Constants.expoConfig?.version}</Text>
@@ -387,6 +400,12 @@ const styles = StyleSheet.create({
   },
   devBtn: {
     marginTop: space.sm,
+  },
+  publisher: {
+    color: palette.textDim,
+    textAlign: "center",
+    marginTop: space.xl,
+    fontSize: type.small,
   },
   version: {
     flexDirection: "row",

@@ -11,7 +11,8 @@
     "success": "Erfolleg",
     "error": "Feeler",
     "ok": "OK",
-    "tapToClose": "Unerstallt fir zouzemaachen"
+    "tapToClose": "Unerstallt fir zouzemaachen",
+    "loading": "Gëtt gelueden…"
   },
   "home": {
     "title": "Wien ass de Munkeler?",
@@ -123,6 +124,8 @@
     "sessionStandings": "Ranglëscht vun der Sessioun"
   },
   "settings": {
+    "contactPublisher": "PearLabs kontaktéieren",
+    "publisher": "E Spill vu PearLabs",
     "title": "Astellungen",
     "language": "Sprooch",
     "help": "Hëllef",
@@ -266,8 +269,15 @@
     },
     "step8": {
       "title": "Gewënnbedéngungen",
-      "description": "• Zivilisten: eliminéieren de Munkeler\n• Munkeler: erued d'Wuert oder iwwerlieft bis 2 Spiller\n• Narr: gewënnt wann eliminéiert\n• Sheriff: hëlleft Zivilisten mat senger Kontroll",
+      "description": "• Stëmmt de Munkeler eraus. Dir gewannt, wann säi leschte Rot falsch ass oder hie passt.\n• Gewann, andeems s du d’Wuert réits oder ënnert de leschten zwee Spiller bleifs.\n• Du gewënns eleng, wann de Grupp dech erausstëmmt.\n• Gewann mat den Zivilisten. Kuck eemol pro Spill d’Roll vun engem Spiller no.",
       "tip": "Vill Gléck a vill Spaass!"
+    },
+    "avatarHelp": "Tipp bei der Virbereedung op den Numm oder d’Bild vun engem Spiller a wielt aus 18 Avataren. Kuck deng Roll am Geheimen a verstoppt se, éier s du den Telefon weidergëss.",
+    "wins": {
+      "civilian": "Stëmmt de Munkeler eraus. Dir gewannt, wann säi leschte Rot falsch ass oder hie passt.",
+      "imposter": "Gewann, andeems s du d’Wuert réits oder ënnert de leschten zwee Spiller bleifs.",
+      "jester": "Du gewënns eleng, wann de Grupp dech erausstëmmt.",
+      "sheriff": "Gewann mat den Zivilisten. Kuck eemol pro Spill d’Roll vun engem Spiller no."
     }
   },
   "vote": {
@@ -302,7 +312,6 @@
     "removeWord": "Wuert läschen",
     "saveWords": "Wierder späicheren",
     "discardDraft": "Entworf läschen",
-
     "title": "KI-Themen-Generator",
     "dailyGenerations": "Deeglech Generéierungen",
     "limitReached": "Limit Erreecht",
@@ -407,5 +416,52 @@
     "civilianBonus": "+2 fir eng Victoire vun den Zivilisten oder dem Sheriff",
     "imposterBonus": "+3 fir eng Victoire vum Munkeler",
     "jesterBonus": "+4 fir eng eleng Victoire vum Narr"
+  },
+  "avatars": {
+    "choose": "En Avatar auswielen",
+    "change": "Avatar änneren",
+    "use": "Avatar benotzen",
+    "removePlayer": "Spiller ewechhuelen",
+    "cosmetic": "Just fir de Spaass — däin Avatar ännert ni deng geheim Roll.",
+    "descriptions": {
+      "roude-leiw": "De roude Léiw vu Lëtzebuerg.",
+      "melusina": "Déi legendär Mierjongfra vun der Uelzecht.",
+      "renert": "De schlaue Fuuss aus dem Michel Rodange senger Geschicht.",
+      "kropemann": "E Waassergeescht aus de Lëtzebuerger Soen.",
+      "siegfried": "De Grof, dee mat den Ufäng vu Lëtzebuerg verbonnen ass.",
+      "ermesinde": "Huet der Stad Lëtzebuerg 1244 de Fräiheetsbréif ginn.",
+      "john-the-blind": "Grof vu Lëtzebuerg a Kinnek vu Béimen.",
+      "henry-vii": "E Keeser aus dem Haus Lëtzebuerg.",
+      "charlotte": "E Symbol fir d’Onofhängegkeet vu Lëtzebuerg.",
+      "dikrecher-iesel": "Den Iesel als Maskottche vun Dikrech.",
+      "maus-ketti": "D’Feldmaus aus dem Auguste Liesch senger Geschicht.",
+      "hammelsmarsch": "Inspiréiert vum Lëtzebuerger Museksëmzuch mat Schof.",
+      "charles-iv": "Huet Lëtzebuerg 1354 zum Herzogtum erhuewen.",
+      "sigismund": "De leschte Keeser aus dem Haus Lëtzebuerg.",
+      "yolande-of-vianden": "Déi mëttelalterlech Priorin vu Mariendall.",
+      "michel-rodange": "De Lëtzebuerger Schrëftsteller vum Renert.",
+      "kleeschen": "Den hellegen Nikolaus, dee Kaddoe bréngt.",
+      "boxemannchen": "Eng lëschteg Figur, inspiréiert vum Boxemännchen."
+    },
+    "names": {
+      "roude-leiw": "Roude Léiw",
+      "melusina": "Melusina",
+      "renert": "Renert",
+      "kropemann": "Kropemann",
+      "siegfried": "Grof Sigfrid",
+      "ermesinde": "Gräfin Ermesinde",
+      "john-the-blind": "Jang de Blannen",
+      "henry-vii": "Heinrich VII.",
+      "charlotte": "Groussherzogin Charlotte",
+      "dikrecher-iesel": "Dikrecher Iesel",
+      "maus-ketti": "Maus Ketti",
+      "hammelsmarsch": "Hämmelsmarsch-Hammel",
+      "charles-iv": "Karel IV.",
+      "sigismund": "Sigismund",
+      "yolande-of-vianden": "Yolanda vu Veianen",
+      "michel-rodange": "Michel Rodange",
+      "kleeschen": "Kleeschen",
+      "boxemannchen": "Boxemännchen"
+    }
   }
 }
