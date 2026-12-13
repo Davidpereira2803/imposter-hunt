@@ -105,3 +105,17 @@ Selecting a branch for a manual run skips the release job: use a `vX.Y.Z` tag. V
 - [EAS submission configuration](https://docs.expo.dev/eas/json/)
 - [EAS submission behavior](https://docs.expo.dev/build/automate-submissions/)
 - [Fastlane App Store submission](https://docs.fastlane.tools/actions/deliver/)
+
+## Upload the recorded Android candidate without rebuilding
+
+For the 1.1.3 candidate, `store/release-builds.json` records the exact source
+commit and build IDs. The optional `existing_android_build_id` release-workflow
+input can upload that Android binary to Play internal testing, using GitHub's
+existing service-account secret. Run it on the release branch with destination
+`testing`. It does not create another build or publish to the production track.
+The workflow checks the recorded build ID, source commit, version, build number
+and status before using the credential; altered or failed builds are rejected.
+
+iOS build 8 is separately scheduled through EAS for TestFlight. Public review
+submission and store listing uploads are distinct steps; internal upload success
+must not be reported as a public release.

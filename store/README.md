@@ -51,7 +51,7 @@ particularly safe areas, font rendering and ads. They are not native captures.
 - Android build properties explicitly compile and target API 36.
 - Existing bundle/package ID: `com.davidpereira2803.imposterhunt` (preserved).
 - GitHub production credential readiness passed on 13 December 2026.
-- 287 Jest tests and 4 release-script tests passed.
+- 287 Jest tests and 5 release-script tests passed.
 - Both Android and iOS JavaScript exports passed.
 - An authenticated production AI request returned three usable generated words.
 
@@ -69,10 +69,11 @@ The owner requested the new company addresses while deploying them:
 - Privacy: https://pearlabs.lu/en/games/the-munkeler/privacy
 
 The app privacy link, package homepage, portfolio metadata and store copy use
-these addresses. Verify their live content as the deployment completes. At the
-start of this update all three still returned HTTP 404; this is a deployment
-check, not a request for the URLs again. Check that the game privacy page is the
-published effective notice rather than the earlier website-source draft.
+these addresses. All three returned HTTP 200 on December 13, 2026 after the
+owner's deployment. The live privacy page still explicitly says **“Review draft
+— not yet effective”** and lists production facts awaiting confirmation. The
+website agent must finalize that notice before public store review. Do not remove
+its draft label without resolving the underlying facts.
 
 Android build 22 predates the new privacy link. It must not be submitted as the
 final candidate. Fresh Android and iOS builds are required for this source.
