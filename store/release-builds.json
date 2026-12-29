@@ -8,6 +8,11 @@
   "ios": {
     "id": "e745154e-9f68-4c6f-be3b-9a68cd9717b7",
     "buildNumber": "8",
-    "submissionId": "62b3f223-a329-4cbf-a32e-e49a003f3211"
+    "submissionId": "d86ce5df-d2c1-4d38-a5fa-76735390bb1e",
+    "previousSubmissionIds": [
+      "62b3f223-a329-4cbf-a32e-e49a003f3211"
+    ],
+    "submissionStatus": "FINISHED",
+    "appleProcessingStatus": "Processing after upload; TestFlight availability not yet verified"
   }
 }
